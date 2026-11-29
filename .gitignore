@@ -1,0 +1,20 @@
+
+# Python caches and environments
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Credentials
+.env
+.env.*
+!.env.example
+.aws/
+*.pem
+*.key
+
+# Temporary files
+*.log
