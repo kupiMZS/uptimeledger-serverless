@@ -1,15 +1,45 @@
 # M01 — Python HTTP Monitoring Engine
 
-Status: Planned
+**Status:** Technical verification passed; awaiting PR review
 
-## Objectives
+## Objective
 
-To be defined during milestone planning.
+Implement a locally testable HTTP monitoring engine.
 
-## Deliverables
+## Implemented Features
 
-To be defined.
+- HTTP health checking
+- Response status classification
+- Latency measurement
+- UTC timestamps
+- Timeout and connection-error handling
+- JSON command-line output
+- Localhost URL validation
+- Controlled local HTTP demo server
 
-## Verification
+## Automated Verification
 
-Results will be recorded after implementation.
+- 25 automated tests passed
+- 4 live monitoring scenarios verified
+- Ruff lint passed
+- Ruff formatting passed
+
+## Documentation
+
+- [Implementation](IMPLEMENTATION.md)
+- [Completion Report](COMPLETION_REPORT.md)
+- [Defect Log](DEFECT_LOG.md)
+- [Requirements Traceability](../../requirements/RTM.md)
+
+## Evidence
+
+See the evidence directory for actual test outputs
+and recorded local monitoring results.
+
+## Review
+
+GitHub pull request:
+https://github.com/kupiMZS/uptimeledger-serverless/pull/2
+
+Final milestone closure is pending successful PR review
+and merge into main.
