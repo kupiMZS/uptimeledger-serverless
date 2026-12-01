@@ -8,7 +8,7 @@
 >
 > **Verification evidence:** `bfcce79`
 >
-> **Status:** Implemented and locally verified; PR review pending
+> **Status:** Completed locally; merged via PR #6
 
 ## 1. Objective
 
@@ -387,5 +387,5 @@ of this local implementation.
 The implementation passed the recorded M02 tests,
 full regression suite and Ruff checks.
 
-The milestone remains open until final documentation,
-security review, PR review and merge are completed.
+The milestone documentation and security review
+were completed, and PR #6 was merged as `7855e56`.

@@ -49,7 +49,7 @@ deployment, complete SSRF assessment, or AWS billing audit is claimed.
 
 ## M02 — Verified Requirements Traceability
 
-**Status:** Locally implemented and tested; PR review pending.
+**Status:** Completed for local M02 scope; merged in PR #6 (`7855e56`).
 
 **Technical evidence date:** December 1, 2026.
 

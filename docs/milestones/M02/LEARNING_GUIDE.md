@@ -283,7 +283,7 @@ Source examples appear in Section 15; recorded results are available in TEST_REP
 - [STLC Test Plan](TEST_PLAN.md)
 - [Software Requirements](../../requirements/SRS.md)
 
-M02 implementation and local testing are complete; final PR review is pending.
+M02 implementation and local testing are complete; PR #6 has been merged.
 
 ---
 
