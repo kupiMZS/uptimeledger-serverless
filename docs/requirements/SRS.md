@@ -263,3 +263,111 @@ Requirement-to-test traceability, test evidence,
 defect review and documentation must be completed.
 
 A merged pull request is required for final closeout.
+
+---
+
+## 9. Milestone 3 Requirements
+
+### 9.1 Scope
+
+M03 establishes a small AWS infrastructure foundation
+using CloudFormation. Requirements and verification
+begin locally before any approved live deployment.
+
+### 9.2 Functional Requirements
+
+#### FR-M3-01 — Infrastructure as Code
+
+Define the M03 foundation in a version-controlled
+CloudFormation template.
+
+#### FR-M3-02 — Custom Event Bus
+
+Define one custom EventBridge event bus for
+future UptimeLedger observation events.
+
+#### FR-M3-03 — Processing Queue
+
+Define one SQS standard processing queue for
+future asynchronous processing.
+
+#### FR-M3-04 — Dead-letter Queue
+
+Define a dedicated SQS dead-letter queue and
+a redrive policy for processing failures.
+
+#### FR-M3-05 — Incident State Storage
+
+Define a DynamoDB state table with a monitor_id
+String partition key and PAY_PER_REQUEST mode.
+
+#### FR-M3-06 — Security Controls
+
+Specify appropriate encryption, scope restrictions
+and safe defaults for the planned resources.
+
+#### FR-M3-07 — Parameters and Outputs
+
+Provide configuration parameters and nonsensitive
+outputs for future infrastructure integration.
+
+#### FR-M3-08 — Resource Cleanup
+
+Document and verify a repeatable teardown procedure.
+Residual resources must be checked after deletion.
+
+#### FR-M3-09 — Controlled Resource Scope
+
+Do not include Lambda functions, schedules, event
+routing rules or notification workloads in M03.
+
+### 9.3 Nonfunctional Requirements
+
+#### NFR-M3-01 — Deployment Authorization
+
+No AWS resources shall be provisioned before the
+deployment gate is satisfied and the live test is
+explicitly authorized.
+
+#### NFR-M3-02 — Offline Testability
+
+Infrastructure definitions and constraints shall
+be testable locally without AWS credentials.
+
+#### NFR-M3-03 — Minimal Cost Exposure
+
+The sandbox shall minimize idle resources,
+recurring usage and unneeded billable features.
+
+#### NFR-M3-04 — Credential Safety
+
+Credentials shall not be embedded in source,
+CloudFormation outputs or recorded evidence.
+
+#### NFR-M3-05 — Reproducible Teardown
+
+Deletion behavior and resource-retention limitations
+shall be reviewed before deployment.
+
+#### NFR-M3-06 — Regression Quality
+
+The existing M01 and M02 test suite and Ruff checks
+shall remain passing.
+
+#### NFR-M3-07 — Traceable Evidence
+
+Requirements, tests, actual results, security review,
+cost observations and final acceptance shall
+remain traceable in milestone documentation.
+
+### 9.4 Acceptance
+
+Offline implementation and validation are the
+first stage of acceptance.
+
+Full M03 infrastructure acceptance also requires
+approved cloud deployment, actual resource
+verification, teardown evidence and PR merge.
+
+If a live deployment is not approved, full
+cloud acceptance shall not be claimed.

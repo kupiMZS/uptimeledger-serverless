@@ -1,0 +1,74 @@
+# M03 — Cloud Cost Review
+
+> **Status:** Planning only
+>
+> **Deployment:** Not performed
+>
+> **Observed M03 cloud charges:** Not measured
+
+## 1. Planned Resource Inventory
+
+| Resource | Potential cost driver |
+|---|---|
+| EventBridge bus | Event publishing and routing |
+| SQS processing queue | Queue requests and data transfer |
+| SQS dead-letter queue | Queue requests and storage |
+| DynamoDB table | Reads, writes, storage and features |
+
+The actual charges depend on use, Region,
+applicable credits and current AWS pricing.
+
+No specific dollar estimate is approved yet.
+
+## 2. Cost Safety Rules
+
+- Do not deploy before the deployment gate.
+- Avoid unnecessary paid supporting resources.
+- Do not create continuous schedules.
+- Do not assume Free Tier means zero charges.
+- Prefer a small disposable single-Region design.
+- Record the actual resource list.
+- Tear down the test stack after verification.
+- Audit for residual resources.
+
+## 3. Budget Alerts
+
+An AWS budget alert is monitoring, not a
+guaranteed hard spending cap.
+
+Account settings and alert delivery must
+be reviewed before live deployment.
+
+## 4. Deployment Cost Gate
+
+Before live deployment, record:
+
+- Confirmed account identity
+- Intended Region
+- Resource and pricing review
+- Billing visibility
+- Existing account budget/alert status
+- Expected test duration and activity
+- Stack name and tags
+- Planned cleanup commands
+- Explicit approval for the live test
+
+## 5. Teardown Requirement
+
+A CloudFormation stack deletion request is
+not sufficient proof of complete cleanup.
+
+Inspect final stack status and identify
+remaining or retained resources.
+
+## 6. Cost Assessment
+
+**No M03 cloud cost is claimed or measured.**
+
+All work performed in this planning phase
+remains local.
+
+## 7. References
+
+- [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html)
+- [CloudFormation DeletionPolicy](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-attribute-deletionpolicy.html)

@@ -12,7 +12,7 @@ and Software Quality Assurance (SQA) process.
 | M00 | Project Initiation | Completed |
 | M01 | Python HTTP Monitoring Engine | Completed |
 | M02 | Incident Intelligence | Completed |
-| M03 | AWS Core Infrastructure | Planned |
+| M03 | AWS Core Infrastructure | In progress — planning |
 | M04 | Event-Driven Processing | Planned |
 | M05 | Incident Notifications | Planned |
 | M06 | Reliability and Failure Recovery | Planned |
