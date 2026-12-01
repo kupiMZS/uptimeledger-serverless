@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "healthy",
+    "exit_code": 0,
+    "result": {
+      "monitor_id": "demo-api",
+      "checked_at": "2026-12-01T13:02:18.130200Z",
+      "status": "healthy",
+      "http_status": 200,
+      "latency_ms": 41.95,
+      "error_type": null
+    }
+  },
+  {
+    "scenario": "unhealthy",
+    "exit_code": 1,
+    "result": {
+      "monitor_id": "demo-api",
+      "checked_at": "2026-12-01T13:02:18.289973Z",
+      "status": "unhealthy",
+      "http_status": 503,
+      "latency_ms": 25.91,
+      "error_type": null
+    }
+  },
+  {
+    "scenario": "redirect",
+    "exit_code": 1,
+    "result": {
+      "monitor_id": "demo-api",
+      "checked_at": "2026-12-01T13:02:18.427047Z",
+      "status": "unhealthy",
+      "http_status": 302,
+      "latency_ms": 28.93,
+      "error_type": null
+    }
+  },
+  {
+    "scenario": "timeout",
+    "exit_code": 1,
+    "result": {
+      "monitor_id": "demo-api",
+      "checked_at": "2026-12-01T13:02:18.563962Z",
+      "status": "unhealthy",
+      "http_status": null,
+      "latency_ms": 76.21,
+      "error_type": "timeout"
+    }
+  }
+]

@@ -1,2 +1,1 @@
-def main() -> None:
-    print("Hello from uptimeledger!")
+"""UptimeLedger serverless monitoring platform."""
