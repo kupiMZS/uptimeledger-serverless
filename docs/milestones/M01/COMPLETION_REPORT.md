@@ -2,7 +2,7 @@
 
 **Milestone:** M01 — Python HTTP Monitoring Engine
 
-**Status:** Implementation verified; awaiting code review
+**Status:** Completed — December 1, 2026
 
 ## 1. Executive Summary
 
@@ -107,9 +107,10 @@ track incidents or send notifications.
 
 Technical acceptance checks: Passed.
 
-Documentation: Prepared for review.
+Documentation: Reviewed and merged.
 
-GitHub pull request and merge: Pending.
+GitHub pull request #2: Merged (2986086).
 
-Milestone status becomes Completed after the final
-repository review and successful merge.
+Final decision: Milestone 1 completed.
+
+GitHub CI was not configured during M01.

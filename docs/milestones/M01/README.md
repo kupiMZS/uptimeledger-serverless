@@ -1,6 +1,6 @@
 # M01 — Python HTTP Monitoring Engine
 
-**Status:** Technical verification passed; awaiting PR review
+**Status:** Completed — December 1, 2026
 
 ## Objective
 
@@ -41,5 +41,5 @@ and recorded local monitoring results.
 GitHub pull request:
 https://github.com/kupiMZS/uptimeledger-serverless/pull/2
 
-Final milestone closure is pending successful PR review
-and merge into main.
+Milestone 1 was completed after successful verification
+and merge of PR #2 (commit 2986086).

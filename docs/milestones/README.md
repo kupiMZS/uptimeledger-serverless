@@ -9,8 +9,8 @@ and Software Quality Assurance (SQA) process.
 
 | ID | Milestone | Status |
 |---|---|---|
-| M00 | Project Initiation | In progress |
-| M01 | Python HTTP Monitoring Engine | In progress |
+| M00 | Project Initiation | Documentation review pending |
+| M01 | Python HTTP Monitoring Engine | Completed |
 | M02 | Incident Intelligence | Planned |
 | M03 | AWS Core Infrastructure | Planned |
 | M04 | Event-Driven Processing | Planned |

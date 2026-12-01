@@ -1,0 +1,7 @@
+UptimeLedger — M00 Retrospective Repository Evidence
+
+Initial repository commit:
+527f3cd | 2026-11-29 | chore: initialize UptimeLedger with uv and SQA
+
+Documentation framework merge:
+6da23ca | 2026-11-29 | docs: establish milestone-based SDLC and SQA documentation (#1)
