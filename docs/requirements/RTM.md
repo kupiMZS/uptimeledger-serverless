@@ -107,7 +107,7 @@ or full historical event deduplication.
 
 ## M03 — Planned Requirements Traceability
 
-**Status:** Planning; no M03 tests executed yet.
+**Status:** Offline implementation verified; cloud tests pending.
 
 | Requirement | Planned tests |
 |---|---|
@@ -131,3 +131,18 @@ or full historical event deduplication.
 Mappings above are planned, not verified results.
 
 See [M03 Test Plan](../milestones/M03/TEST_PLAN.md).
+
+### M03 Actual Offline Verification
+
+| Test scope | Result |
+|---|---|
+| TC-M3-01 through TC-M3-15 | PASS |
+| TC-M3-16 regression and static checks | PASS |
+| TC-M3-17 through TC-M3-20 | NOT EXECUTED |
+
+- [Implementation](../milestones/M03/IMPLEMENTATION.md)
+- [Test Report](../milestones/M03/TEST_REPORT.md)
+- [M03 pytest evidence](../milestones/M03/evidence/pytest-m03.txt)
+- [CloudFormation lint evidence](../milestones/M03/evidence/cfn-lint.txt)
+
+No live AWS verification or full M03 acceptance is claimed.

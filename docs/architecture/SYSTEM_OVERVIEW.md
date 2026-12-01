@@ -121,10 +121,10 @@ recovery, cost controls and infrastructure cleanup.
 | M08 | Deployment automation and security |
 | M09 | Final validation and release |
 
-## 7. M03 Infrastructure Foundation — Proposed
+## 7. M03 Infrastructure Foundation — Defined Locally
 
-The next milestone proposes one EventBridge custom
-bus, an SQS queue and DLQ, and a DynamoDB state table.
+M03 defines one EventBridge custom bus, an SQS queue
+and DLQ, and a DynamoDB state table in CloudFormation.
 
 These resources have not been deployed.
 

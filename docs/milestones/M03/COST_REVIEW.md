@@ -1,6 +1,6 @@
 # M03 — Cloud Cost Review
 
-> **Status:** Planning only
+> **Status:** Local template verified; cloud cost review pending
 >
 > **Deployment:** Not performed
 >

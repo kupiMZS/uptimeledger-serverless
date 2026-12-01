@@ -1,6 +1,6 @@
 # M03 — AWS Core Infrastructure
 
-> **Status:** In progress — requirements and design
+> **Status:** In progress — offline implementation verified
 >
 > **Current execution mode:** LOCAL
 >
@@ -74,6 +74,9 @@ Dotted connections represent future functionality.
 Implementation and actual test reports will be
 added when the corresponding work has been performed.
 
+- [Implementation](IMPLEMENTATION.md)
+- [Test Report](TEST_REPORT.md)
+
 ## 6. Acceptance Conditions
 
 - CloudFormation resources match approved scope.
@@ -96,8 +99,8 @@ added when the corresponding work has been performed.
 | Architecture | In progress |
 | STLC design | In progress |
 | Security and cost planning | In progress |
-| CloudFormation implementation | Not started |
-| Offline automated verification | Not started |
+| CloudFormation implementation | Locally verified |
+| Offline automated verification | 15 M03 and 96 regression tests passed |
 | AWS deployment | Not started |
 | Teardown verification | Not started |
 | Final milestone acceptance | Not started |

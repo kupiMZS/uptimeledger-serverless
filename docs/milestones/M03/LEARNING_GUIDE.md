@@ -129,4 +129,4 @@ By the end of M03, the learning guide should include
 the actual template, source walkthrough, validation
 outputs, resource lifecycle and troubleshooting.
 
-No implementation evidence is claimed yet.
+The actual implementation and verification are documented in IMPLEMENTATION.md and TEST_REPORT.md.

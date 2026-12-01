@@ -1,6 +1,6 @@
 # M03 — Security Review and Threat Model
 
-> **Status:** Proposed controls; implementation pending
+> **Status:** Offline template checks passed; live review pending
 
 ## 1. Scope
 
@@ -62,4 +62,4 @@ remain unverified until approved cloud tests.
 
 Security planning is documented.
 
-Security implementation and testing are pending.
+Selected template-level security checks passed offline. Live AWS security verification remains pending.

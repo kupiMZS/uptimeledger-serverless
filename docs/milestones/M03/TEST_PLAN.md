@@ -1,6 +1,6 @@
 # M03 — STLC Test Plan
 
-> **Status:** Planning; tests not executed
+> **Status:** Offline tests executed; cloud tests pending
 
 ## 1. Testing Objective
 
@@ -75,7 +75,7 @@ The M01 and M02 tests must continue to pass.
 The last recorded main baseline had 81 passing
 tests before M03 changes.
 
-No new M03 test executions are claimed yet.
+Fifteen M03 tests passed. See TEST_REPORT.md for recorded execution evidence.
 
 ## 7. Evidence Policy
 
