@@ -1,0 +1,5 @@
+$ uv run ruff format --check .
+
+40 files already formatted
+
+Exit code: 0

@@ -1,0 +1,70 @@
+$ uv run pytest -v tests/unit/test_incident.py tests/integration/test_incident_pipeline.py
+
+============================= test session starts ==============================
+platform linux -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- /home/kabbo/Downloads/uptimeledger-serverless/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/kabbo/Downloads/uptimeledger-serverless
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 56 items
+
+tests/unit/test_incident.py::test_tc_m2_01_healthy_in_up PASSED          [  1%]
+tests/unit/test_incident.py::test_tc_m2_02_first_failure PASSED          [  3%]
+tests/unit/test_incident.py::test_tc_m2_03_second_failure PASSED         [  5%]
+tests/unit/test_incident.py::test_tc_m2_04_third_failure PASSED          [  7%]
+tests/unit/test_incident.py::test_tc_m2_05_success_in_suspect PASSED     [  8%]
+tests/unit/test_incident.py::test_tc_m2_06_failure_in_down PASSED        [ 10%]
+tests/unit/test_incident.py::test_tc_m2_07_first_recovery PASSED         [ 12%]
+tests/unit/test_incident.py::test_tc_m2_08_second_recovery PASSED        [ 14%]
+tests/unit/test_incident.py::test_tc_m2_09_recovery_interruption PASSED  [ 16%]
+tests/unit/test_incident.py::test_tc_m2_10_immediate_duplicate PASSED    [ 17%]
+tests/unit/test_incident.py::test_tc_m2_11_conflicting_id PASSED         [ 19%]
+tests/unit/test_incident.py::test_tc_m2_12_stale_event PASSED            [ 21%]
+tests/unit/test_incident.py::test_tc_m2_13_sequence_gap PASSED           [ 23%]
+tests/unit/test_incident.py::test_tc_m2_14_wrong_monitor PASSED          [ 25%]
+tests/unit/test_incident.py::test_tc_m2_15_monitor_isolation PASSED      [ 26%]
+tests/unit/test_incident.py::test_tc_m2_16_invalid_ids[changes0] PASSED  [ 28%]
+tests/unit/test_incident.py::test_tc_m2_16_invalid_ids[changes1] PASSED  [ 30%]
+tests/unit/test_incident.py::test_tc_m2_16_invalid_ids[changes2] PASSED  [ 32%]
+tests/unit/test_incident.py::test_tc_m2_16_invalid_ids[changes3] PASSED  [ 33%]
+tests/unit/test_incident.py::test_tc_m2_17_invalid_sequence[0] PASSED    [ 35%]
+tests/unit/test_incident.py::test_tc_m2_17_invalid_sequence[-1] PASSED   [ 37%]
+tests/unit/test_incident.py::test_tc_m2_17_invalid_sequence[1.5] PASSED  [ 39%]
+tests/unit/test_incident.py::test_tc_m2_17_invalid_sequence[True] PASSED [ 41%]
+tests/unit/test_incident.py::test_tc_m2_17_invalid_sequence[1] PASSED    [ 42%]
+tests/unit/test_incident.py::test_tc_m2_18_bad_timestamp[not a timestamp] PASSED [ 44%]
+tests/unit/test_incident.py::test_tc_m2_18_bad_timestamp[2026-12-01T12:00:00] PASSED [ 46%]
+tests/unit/test_incident.py::test_tc_m2_18_bad_timestamp[2026-12-01T12:00:00+06:00] PASSED [ 48%]
+tests/unit/test_incident.py::test_tc_m2_19_bad_classification[unknown] PASSED [ 50%]
+tests/unit/test_incident.py::test_tc_m2_19_bad_classification[UP] PASSED [ 51%]
+tests/unit/test_incident.py::test_tc_m2_19_bad_classification[HEALTHY] PASSED [ 53%]
+tests/unit/test_incident.py::test_tc_m2_19_bad_classification[None] PASSED [ 55%]
+tests/unit/test_incident.py::test_tc_m2_20_bad_http_error_combinations[changes0] PASSED [ 57%]
+tests/unit/test_incident.py::test_tc_m2_20_bad_http_error_combinations[changes1] PASSED [ 58%]
+tests/unit/test_incident.py::test_tc_m2_20_bad_http_error_combinations[changes2] PASSED [ 60%]
+tests/unit/test_incident.py::test_tc_m2_20_bad_http_error_combinations[changes3] PASSED [ 62%]
+tests/unit/test_incident.py::test_tc_m2_20_bad_http_error_combinations[changes4] PASSED [ 64%]
+tests/unit/test_incident.py::test_tc_m2_20_bad_http_error_combinations[changes5] PASSED [ 66%]
+tests/unit/test_incident.py::test_tc_m2_21_bad_numeric_fields[changes0] PASSED [ 67%]
+tests/unit/test_incident.py::test_tc_m2_21_bad_numeric_fields[changes1] PASSED [ 69%]
+tests/unit/test_incident.py::test_tc_m2_21_bad_numeric_fields[changes2] PASSED [ 71%]
+tests/unit/test_incident.py::test_tc_m2_21_bad_numeric_fields[changes3] PASSED [ 73%]
+tests/unit/test_incident.py::test_tc_m2_21_bad_numeric_fields[changes4] PASSED [ 75%]
+tests/unit/test_incident.py::test_tc_m2_21_bad_numeric_fields[changes5] PASSED [ 76%]
+tests/unit/test_incident.py::test_tc_m2_21_bad_numeric_fields[changes6] PASSED [ 78%]
+tests/unit/test_incident.py::test_tc_m2_21_bad_numeric_fields[changes7] PASSED [ 80%]
+tests/unit/test_incident.py::test_tc_m2_22_deterministic PASSED          [ 82%]
+tests/unit/test_incident.py::test_tc_m2_23_m01_adapter PASSED            [ 83%]
+tests/unit/test_incident.py::test_tc_m2_24_full_timeline PASSED          [ 85%]
+tests/unit/test_incident.py::test_tc_m2_25_interrupted_timeline PASSED   [ 87%]
+tests/unit/test_incident.py::test_tc_m2_26_stable_incident_id PASSED     [ 89%]
+tests/unit/test_incident.py::test_tc_m2_27_duplicate_down PASSED         [ 91%]
+tests/unit/test_incident.py::test_tc_m2_28_first_sequence_gap PASSED     [ 92%]
+tests/unit/test_incident.py::test_tc_m2_extra_error_observation PASSED   [ 94%]
+tests/unit/test_incident.py::test_tc_m2_extra_reused_event_id PASSED     [ 96%]
+tests/unit/test_incident.py::test_tc_m2_extra_invalid_state PASSED       [ 98%]
+tests/integration/test_incident_pipeline.py::test_m01_checkresult_flows_into_m02 PASSED [100%]
+
+============================== 56 passed in 0.07s ==============================
+
+Exit code: 0

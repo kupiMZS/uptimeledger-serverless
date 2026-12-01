@@ -1,0 +1,89 @@
+{
+  "description": "Executed local M02 incident scenario",
+  "captured_utc": "2026-12-01T14:12:53.789914+00:00",
+  "source_commit": "d3dbf35798bf742c289d0bfa7008e9666251ca4e",
+  "observations": [
+    {
+      "sequence": 1,
+      "input_health": "unhealthy",
+      "resulting_phase": "SUSPECT",
+      "active_incident_id": null,
+      "disposition": "applied",
+      "signals": []
+    },
+    {
+      "sequence": 2,
+      "input_health": "unhealthy",
+      "resulting_phase": "SUSPECT",
+      "active_incident_id": null,
+      "disposition": "applied",
+      "signals": []
+    },
+    {
+      "sequence": 3,
+      "input_health": "unhealthy",
+      "resulting_phase": "DOWN",
+      "active_incident_id": "demo-api/incident/observation-3",
+      "disposition": "applied",
+      "signals": [
+        {
+          "kind": "OPEN",
+          "monitor_id": "demo-api",
+          "incident_id": "demo-api/incident/observation-3",
+          "source_event_id": "observation-3",
+          "sequence": 3
+        }
+      ]
+    },
+    {
+      "sequence": 4,
+      "input_health": "healthy",
+      "resulting_phase": "RECOVERING",
+      "active_incident_id": "demo-api/incident/observation-3",
+      "disposition": "applied",
+      "signals": []
+    },
+    {
+      "sequence": 5,
+      "input_health": "unhealthy",
+      "resulting_phase": "DOWN",
+      "active_incident_id": "demo-api/incident/observation-3",
+      "disposition": "applied",
+      "signals": []
+    },
+    {
+      "sequence": 6,
+      "input_health": "healthy",
+      "resulting_phase": "RECOVERING",
+      "active_incident_id": "demo-api/incident/observation-3",
+      "disposition": "applied",
+      "signals": []
+    },
+    {
+      "sequence": 7,
+      "input_health": "healthy",
+      "resulting_phase": "UP",
+      "active_incident_id": null,
+      "disposition": "applied",
+      "signals": [
+        {
+          "kind": "RESOLVED",
+          "monitor_id": "demo-api",
+          "incident_id": "demo-api/incident/observation-3",
+          "source_event_id": "observation-7",
+          "sequence": 7
+        }
+      ]
+    }
+  ],
+  "signal_order": [
+    "OPEN",
+    "RESOLVED"
+  ],
+  "duplicate_after_open": {
+    "disposition": "duplicate",
+    "unchanged_state": true,
+    "signals_emitted": 0
+  },
+  "final_phase": "UP"
+}
