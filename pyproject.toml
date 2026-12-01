@@ -20,6 +20,8 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
+    "cfn-lint>=1.58,<2",
     "pytest>=9.2.0",
+    "pyyaml>=6.0.3,<7",
     "ruff>=0.17.6",
 ]
