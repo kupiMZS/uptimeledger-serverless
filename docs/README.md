@@ -64,6 +64,7 @@ from expected outcomes.
 - [All Milestones](milestones/README.md)
 - [M01 Learning Guide](milestones/M01/LEARNING_GUIDE.md)
 - [M01 Implementation](milestones/M01/IMPLEMENTATION.md)
+- [M01 Test Report](milestones/M01/TEST_REPORT.md)
 - [M01 Defect Log](milestones/M01/DEFECT_LOG.md)
 - [M01 Completion Report](milestones/M01/COMPLETION_REPORT.md)
 

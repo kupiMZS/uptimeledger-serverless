@@ -27,6 +27,7 @@ Implement a locally testable HTTP monitoring engine.
 ## Documentation
 
 - [Implementation](IMPLEMENTATION.md)
+- [Detailed STLC Test Report](TEST_REPORT.md)
 - [Completion Report](COMPLETION_REPORT.md)
 - [Defect Log](DEFECT_LOG.md)
 - [Requirements Traceability](../../requirements/RTM.md)

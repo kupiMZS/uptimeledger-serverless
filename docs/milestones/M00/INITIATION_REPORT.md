@@ -134,13 +134,37 @@ Requirements, testing strategy, repository conventions,
 security boundaries and cloud-cost constraints should
 be established early.
 
-## 12. Completion Decision
+## 12. Acceptance Matrix (Retrospective)
+
+The following maps original initiation objectives to repository artifacts.
+"Verified" means repository evidence was inspected; "documented" does
+not imply that independent environment or AWS audits were performed.
+
+| Initiation objective | Deliverable / evidence | Assessment |
+|---|---|---|
+| Establish repository | [Initial commit `527f3cd`](https://github.com/kupiMZS/uptimeledger-serverless/commit/527f3cd) | Verified |
+| Establish documentation workflow | [Merged PR #1](https://github.com/kupiMZS/uptimeledger-serverless/pull/1) | Verified |
+| Define purpose and scope | [Project charter](../../PROJECT_CHARTER.md) | Documented retrospectively |
+| Record initial requirements | [SRS](../../requirements/SRS.md) | Available |
+| Plan software testing | [SQA test plan](../../sqa/TEST_PLAN.md) | Available |
+| Establish requirements traceability | [RTM](../../requirements/RTM.md) | Available |
+| Define project roadmap | [Milestone index](../README.md) | Available |
+| Establish Python tooling | `pyproject.toml` and `uv.lock` in repository | Configuration verified; no historical clean-machine test |
+| Record risks and controls | Project charter, Sections 9–10 | Documented |
+| Document retrospective initiation history | [PR #3](https://github.com/kupiMZS/uptimeledger-serverless/pull/3) | Merged |
+
+**Not performed in M00:** AWS resource/billing audit, formal vulnerability
+assessment, clean-environment reproducibility certification, or production
+monitoring. These are not M00 acceptance requirements and are not claimed.
+
+## 13. Completion Decision
 
 Initiation activities: Supported by repository history.
 
-Retrospective documentation: Prepared for review.
+Retrospective documentation: Merged in PR #3 (`9f4748d`).
 
-Final M00 documentation closure: Pending review and merge.
+Final M00 documentation closure: Completed retrospectively;
+verified Git evidence preserved and limitations disclosed.
 
 No AWS resource inventory or billing verification
 is claimed for this milestone.

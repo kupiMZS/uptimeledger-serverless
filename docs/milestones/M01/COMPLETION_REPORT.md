@@ -30,6 +30,8 @@ The suite includes unit, CLI and localhost integration tests.
 
 Evidence: evidence/pytest-results.txt
 
+Full [STLC test report](TEST_REPORT.md) maps all 25 executed cases to test groups.
+
 ## 5. Static Code Quality
 
 Ruff lint: Passed.

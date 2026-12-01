@@ -168,3 +168,139 @@ EventBridge, SQS, DynamoDB, SNS and reporting services.
 
 See the evidence directory for actual test execution,
 code-quality checks and live monitoring results.
+
+
+## 13. Annotated source-code walkthrough
+
+This section explains the actual current M01 implementation, not
+hypothetical production AWS code. Use it alongside:
+
+- [`checker.py`](../../../src/uptimeledger/checker.py)
+- [`cli.py`](../../../src/uptimeledger/cli.py)
+- [`local_demo_server.py`](../../../scripts/local_demo_server.py)
+- [`test_checker.py`](../../../tests/unit/test_checker.py)
+
+### 13.1 Validation happens before sending a request
+
+```python
+if not monitor_id.strip():
+    raise ValueError("monitor_id must not be empty")
+if timeout_seconds <= 0:
+    raise ValueError("timeout_seconds must be positive")
+
+parsed = urlsplit(url)
+port = parsed.port
+```
+
+- `strip()` prevents an empty or whitespace-only monitor ID.
+- `urlsplit()` separates the scheme, hostname, path, and port.
+- Reading `parsed.port` can raise `ValueError` for invalid ports; the
+  real checker handles this as invalid input.
+- The remaining validation permits only the literal IPv4 loopback
+  hostname `127.0.0.1`, the `http` scheme, and accepted port values.
+
+This safeguard deliberately prevents the M01 exercise from checking
+remote websites. It is **not** a complete production SSRF defense.
+
+### 13.2 Time measurements and UTC timestamps
+
+```python
+started = perf_counter()
+checked_at = datetime.now(UTC).isoformat().replace("+00:00", "Z")
+```
+
+- `perf_counter()` measures elapsed time; it is not a wall-clock date.
+- `datetime.now(UTC)` creates an explicitly UTC-aware timestamp.
+- The final `Z` denotes UTC in the serialized timestamp.
+- The checker measures milliseconds by multiplying seconds by 1000.
+
+### 13.3 HTTPX client ownership and dependency injection
+
+```python
+if client is None:
+    with httpx.Client(trust_env=False, follow_redirects=False) as own_client:
+        response = own_client.get(url, timeout=timeout_seconds)
+else:
+    response = client.get(url, timeout=timeout_seconds, follow_redirects=False)
+```
+
+- The default branch creates and closes its own client with `with`.
+- The injected `client` lets unit tests provide `MockTransport` rather
+  than contact a real server.
+- `trust_env=False` in the owned-client path ignores proxy/environment
+  configuration, which is useful in the controlled local exercise.
+- `follow_redirects=False` prevents an HTTP 302 from being followed to
+  another endpoint. The 302 itself is classified as unhealthy.
+- An injected client is owned by its caller and is not closed here.
+
+### 13.4 Mapping outcomes into a CheckResult
+
+```python
+http_status = response.status_code
+if 200 <= http_status < 300:
+    status = "healthy"
+```
+
+Responses outside the 200–299 range leave `status` as `unhealthy`.
+Timeout exceptions set `error_type="timeout"`; other HTTPX request
+errors set `error_type="network_error"`. If no response was received,
+`http_status` remains `None`. This distinction helps debugging.
+
+```mermaid
+flowchart TD
+    A[Validated GET request] --> B{Result}
+    B -->|HTTP 2xx| C[healthy]
+    B -->|Other HTTP code| D[unhealthy]
+    B -->|TimeoutException| E[unhealthy + timeout]
+    B -->|RequestError| F[unhealthy + network_error]
+    C --> G[CheckResult]
+    D --> G
+    E --> G
+    F --> G
+```
+
+### 13.5 Dataclass and CLI behavior
+
+`@dataclass(frozen=True)` defines the immutable result container with
+`monitor_id`, `checked_at`, `status`, `http_status`, `latency_ms`, and
+`error_type` fields. The CLI converts that dataclass to a JSON-ready
+mapping with `asdict(result)` and prints it using `json.dumps(...)`.
+
+The CLI uses `argparse` to process `--monitor-id`, `--url`, and optional
+`--timeout`. An invalid value triggers `parser.error(...)` (exit `2`).
+A healthy observation returns `0`; an unhealthy observation returns `1`.
+
+### 13.6 Real localhost versus mocked tests
+
+```mermaid
+sequenceDiagram
+    participant P as pytest
+    participant C as checker.py
+    participant S as localhost demo server
+    P->>C: check_endpoint(monitor_id, URL)
+    C->>S: HTTP GET
+    S-->>C: HTTP 200 / 503 / 302 / 404
+    C-->>P: CheckResult
+    P->>P: Assert status and health
+```
+
+- **Unit tests** inject `httpx.MockTransport`, allowing deterministic
+  responses, timeouts, and connection errors without an actual socket.
+- **Integration tests** run `ThreadingHTTPServer` on an ephemeral local
+  port and call the real checker; CLI tests also use a subprocess.
+- The standalone demo script verifies four scenarios and stores JSON
+  evidence for later review.
+
+## 14. Engineering limitations and follow-up
+
+- Current policy deliberately supports only literal loopback HTTP URLs.
+- `timeout_seconds <= 0` is checked, but non-finite floating-point values
+  are not comprehensively validated; strengthen input validation before
+  broader endpoint support.
+- No code-coverage percentage was recorded for M01.
+- No CI workflow or AWS infrastructure was deployed in this milestone.
+- No scheduled checks, incident persistence, notification, or report
+  generation exists yet.
+
+Read the [detailed M01 test report](TEST_REPORT.md) for all 25 recorded
+cases, then the [completion report](COMPLETION_REPORT.md) for acceptance.
