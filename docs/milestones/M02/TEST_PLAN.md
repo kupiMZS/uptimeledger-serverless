@@ -1,6 +1,6 @@
 # 🧪 M02 — Software Testing Life Cycle Plan
 
-> **Status:** Planned — execution not started
+> **Status:** Executed locally — see TEST_REPORT.md
 >
 > **Testing framework:** pytest
 >
@@ -176,7 +176,7 @@ Each discovered defect will have:
 - Retest result
 - Final status
 
-The defect log will be created during implementation.
+Observed findings are recorded in [DEFECT_LOG.md](DEFECT_LOG.md).
 
 ## 9. Evidence Collection
 

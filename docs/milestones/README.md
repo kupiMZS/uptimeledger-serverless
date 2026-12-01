@@ -11,7 +11,7 @@ and Software Quality Assurance (SQA) process.
 |---|---|---|
 | M00 | Project Initiation | Completed |
 | M01 | Python HTTP Monitoring Engine | Completed |
-| M02 | Incident Intelligence | In progress — SQA closeout |
+| M02 | Incident Intelligence | Review-ready — PR pending |
 | M03 | AWS Core Infrastructure | Planned |
 | M04 | Event-Driven Processing | Planned |
 | M05 | Incident Notifications | Planned |

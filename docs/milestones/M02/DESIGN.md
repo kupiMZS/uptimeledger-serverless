@@ -1,8 +1,8 @@
 # 🏗️ M02 — Incident Intelligence Design
 
-> **Document status:** Proposed design baseline
+> **Document status:** Implemented local design; final PR review pending
 >
-> **Implementation status:** Not started
+> **Implementation status:** Locally implemented and verified
 >
 > **Architecture type:** Pure Python state-transition engine
 
@@ -41,7 +41,7 @@ flowchart TD
     F --> I["No Signal"]
 ~~~
 
-All components shown here are planned M02 components.
+The local M02 components are implemented; future cloud integrations remain planned.
 
 No cloud or persistent storage component is
 implemented in this milestone.

@@ -4,7 +4,7 @@
 >
 > **Topic:** Finite state machines, event processing and idempotency
 >
-> **Status:** Implementation verified locally — learning guide being updated
+> **Status:** Implementation verified locally — source walkthrough included
 
 ## 1. What Are We Building?
 
@@ -274,8 +274,7 @@ After M02 implementation, we should be able to explain:
 - Deterministic processing
 - Unit and integration testing
 
-The implementation examples and real test results
-will be added as development progresses.
+Source examples appear in Section 15; recorded results are available in TEST_REPORT.md.
 
 ## 14. Related Documentation
 
@@ -284,4 +283,166 @@ will be added as development progresses.
 - [STLC Test Plan](TEST_PLAN.md)
 - [Software Requirements](../../requirements/SRS.md)
 
-M02 has not yet completed implementation or testing.
+M02 implementation and local testing are complete; final PR review is pending.
+
+---
+
+## 15. Source Code Walkthrough
+
+This section explains the implemented Python source:
+
+- `src/uptimeledger/incident.py`
+- `tests/unit/test_incident.py`
+- `tests/integration/test_incident_pipeline.py`
+
+### 15.1 Why Use StrEnum?
+
+The incident phase is represented by `Phase(StrEnum)`.
+
+A Python enumeration restricts state names to
+specific defined values.
+
+This avoids arbitrary state strings such as
+"almost-down" or "maybe-up".
+
+### 15.2 Why Use Frozen Dataclasses?
+
+Observation, IncidentState, IncidentSignal and
+TransitionResult use frozen dataclasses.
+
+A frozen dataclass prevents normal field reassignment.
+
+This is useful because the transition engine should
+return a new state rather than unexpectedly modifying
+an existing state object.
+
+### 15.3 Understanding Input Validation
+
+The engine validates the observation before applying
+any state transition.
+
+For example, Python considers booleans a subclass
+of integers.
+
+This means that a normal isinstance check could
+accidentally accept True as a sequence number.
+
+The implementation instead checks the exact type.
+
+~~~python
+if type(event.sequence) is not int or event.sequence < 1:
+    raise IncidentError("sequence must be a positive integer")
+~~~
+
+This correctly rejects True, floating-point values
+and nonpositive sequence numbers.
+
+### 15.4 Understanding Latency Validation
+
+The engine checks that latency is finite
+and nonnegative.
+
+`math.isfinite()` rejects infinity and NaN.
+
+NaN means Not a Number and can appear after
+some invalid numerical operations.
+
+A monitoring record should not silently accept
+such values.
+
+### 15.5 Understanding Sequence Comparison
+
+The transition function compares the incoming
+sequence number with the previous accepted one.
+
+An older sequence returns STALE.
+
+An identical sequence with the latest accepted
+event identity returns DUPLICATE.
+
+A sequence gap raises SequenceGapError.
+
+The next expected sequence is processed normally.
+
+### 15.6 Understanding the Failure Threshold
+
+The first unhealthy event changes UP to SUSPECT.
+
+Another consecutive unhealthy event increases
+the failure streak to two.
+
+A third consecutive failure changes the state
+to DOWN and creates an OPEN signal.
+
+Further failures do not create another OPEN signal.
+
+### 15.7 Understanding the Recovery Threshold
+
+When the monitor is DOWN, a healthy observation
+changes the state to RECOVERING.
+
+Another consecutive healthy observation changes
+the state to UP and emits RESOLVED.
+
+The active incident identifier is cleared
+only after confirmed recovery.
+
+### 15.8 What Does dataclasses.replace Do?
+
+The engine uses `replace()` to construct a new
+IncidentState using updated field values.
+
+This means the previous state remains available
+for comparison and testing.
+
+### 15.9 How M01 Integrates with M02
+
+`from_check_result()` takes a real M01 CheckResult
+and adds caller-provided event identity and sequence.
+
+M01 remains responsible for checking HTTP health.
+
+M02 becomes responsible for determining incident state.
+
+Separating these responsibilities makes both
+modules easier to test independently.
+
+### 15.10 How the Tests Verify the Engine
+
+The 28 planned test groups verify the design's
+state transitions, validation rules and ordering.
+
+Parameterized tests execute several inputs against
+the same expected behavior.
+
+The recorded M02 run contains:
+
+- 55 unit test executions
+- 1 integration test execution
+- 56 total passing executions
+
+The full regression run contains 81 passing tests.
+
+These numbers refer to recorded executions,
+not a measured code-coverage percentage.
+
+## 16. Reproducing M02 Verification
+
+From the repository root, run:
+
+    uv run pytest -v tests/unit/test_incident.py
+    uv run pytest -v tests/integration/test_incident_pipeline.py
+    uv run pytest -q
+    uv run ruff check .
+    uv run ruff format --check .
+
+See [TEST_REPORT.md](TEST_REPORT.md) for the
+actual saved execution results.
+
+## 17. What M02 Does Not Yet Teach Through Deployment
+
+M02 has not deployed its state engine to AWS.
+
+DynamoDB persistence, distributed concurrency,
+message delivery and replay handling remain
+future implementation subjects.

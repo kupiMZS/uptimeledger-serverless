@@ -1,6 +1,6 @@
 # 🧠 M02 — Incident Intelligence & State Machine
 
-> **Status:** In progress — verification and documentation closeout
+> **Status:** Review-ready — pull-request merge pending
 >
 > **Development mode:** Local Python
 >
@@ -77,12 +77,16 @@ integration points, not current functionality.
 | [Detailed Design](DESIGN.md) | Algorithms, state contracts and diagrams |
 | [Implementation](IMPLEMENTATION.md) | Actual Python architecture and source explanations |
 | [Test Report](TEST_REPORT.md) | Recorded STLC results and evidence |
+| [Defect Log](DEFECT_LOG.md) | Findings and corrective actions |
+| [Security Review](SECURITY_REVIEW.md) | Threats and limitations |
+| [Cost Review](COST_REVIEW.md) | AWS cost scope |
+| [Completion Report](COMPLETION_REPORT.md) | Acceptance decision |
 | [Learning Guide](LEARNING_GUIDE.md) | Beginner-friendly concepts and examples |
 | [Test Plan](TEST_PLAN.md) | Planned STLC scenarios and acceptance criteria |
 | [Project RTM](../../requirements/RTM.md) | Requirement-to-test traceability |
 
-Implementation, test results, defect logs and completion
-records will be linked here when they are produced.
+Implementation, test evidence, defect and acceptance
+records are linked in the table above.
 
 ## 6. Development Methodology
 
@@ -117,13 +121,13 @@ M02 can be accepted only when:
 
 | Activity | Status |
 |---|---|
-| Requirements engineering | In progress |
-| Architecture and contracts | In progress |
-| STLC planning | In progress |
+| Requirements engineering | Completed |
+| Architecture and contracts | Completed |
+| STLC planning | Completed |
 | Python implementation | Implemented and locally verified |
 | Automated test execution | 56 M02 tests passed |
 | Evidence collection | Recorded in evidence/ |
-| Completion review | Not started |
+| Completion review | Drafted; PR pending |
 
 ## 9. Boundaries
 
@@ -135,7 +139,7 @@ cloud persistence are future engineering responsibilities.
 
 ## 10. Completion Decision
 
-**Not yet completed.**
+**Local acceptance passed; PR merge is pending.**
 
 Acceptance will be based on actual test results,
 documentation evidence and pull-request review.
