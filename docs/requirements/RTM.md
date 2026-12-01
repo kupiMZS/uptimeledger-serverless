@@ -2,8 +2,8 @@
 
 ## M01: Local HTTP Monitoring Engine
 
-**Requirements baseline:** [SRS](SRS.md)  
-**Actual execution:** [M01 Test Report](../milestones/M01/TEST_REPORT.md)  
+**Requirements baseline:** [SRS](SRS.md)
+**Actual execution:** [M01 Test Report](../milestones/M01/TEST_REPORT.md)
 **Evidence captured:** December 1, 2026
 
 ### Functional requirements

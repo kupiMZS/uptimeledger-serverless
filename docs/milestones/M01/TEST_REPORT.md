@@ -1,8 +1,8 @@
 # M01 — Test Execution & STLC Closure Report
 
-> **Milestone:** Python HTTP Monitoring Engine  
-> **Execution evidence date:** December 1, 2026  
-> **Test status:** 25/25 recorded pytest cases passed  
+> **Milestone:** Python HTTP Monitoring Engine
+> **Execution evidence date:** December 1, 2026
+> **Test status:** 25/25 recorded pytest cases passed
 > **Scope:** Local loopback demonstration only — no AWS deployment
 
 ## 1. Purpose
