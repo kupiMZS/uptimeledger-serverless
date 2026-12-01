@@ -154,3 +154,25 @@ M03 CloudFormation definitions alone.
 **Live infrastructure acceptance: PENDING.**
 
 See the [Deployment Gate](DEPLOYMENT_GATE.md).
+
+## 14. Predeployment AWS Verification
+
+Following local implementation, the proposed names
+were checked using read-only AWS CLI operations in
+ap-south-1.
+
+The initial EventBridge and DynamoDB checks were blocked
+by IAM permissions. After a scoped read-only policy
+was added, the verification succeeded.
+
+All five planned stack/resource names returned NOT_FOUND.
+
+The audit produced no infrastructure changes.
+
+See:
+- [Security review](SECURITY_REVIEW.md)
+- [IAM defect log](DEFECT_LOG.md)
+- [Evidence gallery](EVIDENCE_GALLERY.md)
+
+The actual CloudFormation deployment and resource
+validation remain pending explicit approval.

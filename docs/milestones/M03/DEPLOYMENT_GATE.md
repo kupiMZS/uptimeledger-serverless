@@ -11,15 +11,15 @@ Passing offline tests does not authorize deployment.
 
 ## 2. Predeployment Checklist
 
-- [ ] Template implemented and locally validated
-- [ ] Resource inventory matches M03 scope
-- [ ] No unauthorized Lambda, schedule or event rule
+- [x] Template implemented and locally validated
+- [x] Resource inventory matches M03 scope
+- [x] No unauthorized Lambda, schedule or event rule
 - [ ] IAM/security findings reviewed
-- [ ] Account identity verified
-- [ ] Intended AWS Region verified
+- [x] Account identity verified
+- [x] Intended AWS Region verified
 - [ ] Current pricing and credit status reviewed
 - [ ] Budget alerts and billing visibility reviewed
-- [ ] Stack name and resource tags documented
+- [x] Stack name and resource tags documented
 - [ ] Estimated usage and duration recorded
 - [ ] Teardown and residual-check plan reviewed
 - [ ] User explicitly authorizes the live deployment
@@ -52,3 +52,24 @@ a successful AWS CLI login or passing local tests
 constitutes authorization to create resources.
 
 Do not describe costs as zero without billing evidence.
+
+## 6. Read-Only Predeployment Audit
+
+On 2026-12-02 (Bangladesh local date), AWS CLI
+read-only verification was performed in ap-south-1.
+
+The configured account identity was checked.
+All five intended stack/resource-name lookups returned
+NOT_FOUND.
+
+Evidence:
+- [Verified audit JSON](evidence/predeployment-resource-audit-verified.json)
+- [Screenshot evidence gallery](EVIDENCE_GALLERY.md)
+- [IAM defect log](DEFECT_LOG.md)
+
+This confirms the requested resource names were not found
+at the time of checking. It does not establish cloud
+deployment permissions, cost safety, or live resource
+correctness.
+
+**NO DEPLOYMENT AUTHORIZED.**

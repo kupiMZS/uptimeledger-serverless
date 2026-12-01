@@ -24,7 +24,7 @@ permissions before any AWS resources are created.
 
 ## 3. Identity and Access
 
-M03 planning does not require AWS credentials.
+M03 offline template validation did not require AWS credentials. Later read-only predeployment checks used the configured AWS CLI identity.
 
 Before any deployment, document the intended
 principal and minimum required CloudFormation
@@ -54,12 +54,45 @@ production data.
 
 Local validation does not establish cloud security.
 
-IAM evaluation, actual policy inspection,
-resource inventory and runtime behavior
-remain unverified until approved cloud tests.
+Scoped read-only access and the proposed resource-name inventory were verified. Full IAM policy evaluation, deployment authorization, deployed resource settings, runtime behavior and teardown remain unverified.
 
 ## 7. Assessment
 
 Security planning is documented.
 
 Selected template-level security checks passed offline. Live AWS security verification remains pending.
+
+## 8. IAM Access Finding and Retest
+
+The initial predeployment audit encountered AccessDenied
+responses for `events:DescribeEventBus` and
+`dynamodb:DescribeTable`.
+
+An inline policy named `UptimeLedgerM03ReadOnlyAudit`
+was subsequently attached for the two scoped read actions.
+
+Both follow-up API calls returned ResourceNotFoundException,
+rather than AccessDeniedException.
+
+A complete read-only audit then returned NOT_FOUND for:
+
+1. CloudFormation stack
+2. EventBridge event bus
+3. SQS processing queue
+4. SQS dead-letter queue
+5. DynamoDB monitor-state table
+
+The IAM screenshot also showed existing broad
+AWS-managed policies, including AmazonEC2FullAccess,
+AmazonS3FullAccess and AWSCloudFormationFullAccess.
+
+These existing permissions require further least-privilege
+review before any deployment. The new read-only policy
+does not constitute deployment authorization.
+
+Evidence:
+- [IAM defect and corrective action](DEFECT_LOG.md)
+- [Screenshot evidence gallery](EVIDENCE_GALLERY.md)
+- [Verified AWS inventory](evidence/predeployment-resource-audit-verified.json)
+
+**Live AWS security verification remains pending.**

@@ -86,7 +86,7 @@ This did not select the actual deployment Region.
 
 No stack was created, updated or deleted.
 
-Actual resource behavior, IAM permissions,
+Actual resource behavior, deployment IAM permissions,
 quotas, deployment costs and cleanup are unverified.
 
 ## 7. Remaining STLC Activities
@@ -104,3 +104,32 @@ residual resources and billing observations.
 **Cloud verification: NOT EXECUTED.**
 
 **Full M03 milestone acceptance: PENDING.**
+
+## 9. Supplementary AWS Predeployment Audit
+
+Following offline SQA execution, a separate read-only
+AWS audit was conducted in ap-south-1.
+
+Observed results:
+
+| Audit item | Observed result |
+|---|---|
+| CloudFormation stack lookup | NOT_FOUND |
+| EventBridge bus lookup | NOT_FOUND |
+| SQS processing queue lookup | NOT_FOUND |
+| SQS dead-letter queue lookup | NOT_FOUND |
+| DynamoDB state table lookup | NOT_FOUND |
+| Previously denied read operations | Retest reached resource lookup |
+
+The audit evidence is saved in
+[predeployment-resource-audit-verified.json](evidence/predeployment-resource-audit-verified.json).
+
+See the [IAM defect log](DEFECT_LOG.md) and
+[evidence gallery](EVIDENCE_GALLERY.md).
+
+This is supplementary predeployment evidence.
+It does not add to the 15 executed M03 unit tests
+or 96-test regression count.
+
+TC-M3-17 through TC-M3-20 remain pending.
+No stack has been deployed.

@@ -65,10 +65,24 @@ remaining or retained resources.
 
 **No M03 cloud cost is claimed or measured.**
 
-All work performed in this planning phase
-remains local.
+No M03 resources have been deployed. Read-only AWS CLI
+predeployment checks were performed in ap-south-1.
 
 ## 7. References
 
 - [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html)
 - [CloudFormation DeletionPolicy](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-attribute-deletionpolicy.html)
+
+## 8. Predeployment Audit Cost Boundary
+
+The verified read-only audit did not create, modify
+or delete M03 AWS resources.
+
+It does not prove that the AWS account has no other
+charges or that the proposed stack will be free.
+
+Before deployment, the actual billing configuration,
+alerts, current pricing, expected usage and teardown
+procedure must still be reviewed.
+
+**Cost authorization remains pending.**
