@@ -1,0 +1,10 @@
+Tue Dec  1 01:02:19 PM UTC 2026
+Distributor ID:	Ubuntu
+Description:	Ubuntu 26.04.1 LTS
+Release:	26.04
+Codename:	resolute
+uv 0.13.0 (x86_64-unknown-linux-gnu)
+Python 3.15.2
+pytest 9.2.0
+ruff 0.17.6
+6da23ca

@@ -1,23 +1,50 @@
 # UptimeLedger — Requirements Traceability Matrix
 
-## Milestone 1
+## Milestone 1: Python HTTP Monitoring Engine
 
-| Requirement | Planned implementation | Verification |
+**Technical verification date:** December 1, 2026
+
+## Functional Requirements
+
+| Requirement | Implementation | Verification | Result |
+|---|---|---|---|
+| FR-M1-01 HTTP monitoring | checker.py | test_http_200_is_healthy; test_real_http_responses | Passed |
+| FR-M1-02 Response measurement | CheckResult | test_structured_result; live JSON evidence | Passed |
+| FR-M1-03 Health classification | checker.py | HTTP 200, 204, 301, 404 and 503 tests | Passed |
+| FR-M1-04 Error handling | checker.py | test_timeout; test_connection_failure; test_real_http_timeout | Passed |
+| FR-M1-05 JSON output | cli.py | test_cli_healthy; test_cli_unhealthy; test_real_cli_execution | Passed |
+| FR-M1-06 URL restrictions | checker.py | test_invalid_urls_are_rejected | Passed |
+
+## Nonfunctional Requirements
+
+| Requirement | Verification | Result |
 |---|---|---|
-| FR-M1-01 | checker.py | HTTP 200 test and localhost demonstration |
-| FR-M1-02 | CheckResult | Structured result tests |
-| FR-M1-03 | checker.py | HTTP status classification tests |
-| FR-M1-04 | checker.py | Timeout and network failure tests |
-| FR-M1-05 | cli.py | CLI JSON demonstration |
-| FR-M1-06 | URL validation | Invalid URL tests |
-| NFR-M1-01 | MockTransport | Offline pytest execution |
-| NFR-M1-02 | Ruff | Lint and formatting checks |
-| NFR-M1-03 | pyproject.toml and uv.lock | uv sync verification |
-| NFR-M1-04 | Local-only environment | AWS resource and Git review |
+| NFR-M1-01 Offline unit testing | HTTPX MockTransport unit tests | Passed |
+| NFR-M1-02 Code quality | Ruff lint and format evidence | Passed |
+| NFR-M1-03 Reproducibility | uv project setup, pyproject.toml and uv.lock | Passed |
+| NFR-M1-04 Security and cost | Localhost-only implementation; no AWS deployment in M01 | Implemented by design |
 
-## Verification Status
+## Evidence
 
-Status: Pending implementation and execution.
+- docs/milestones/M01/evidence/pytest-results.txt
+- docs/milestones/M01/evidence/ruff-lint.txt
+- docs/milestones/M01/evidence/ruff-format.txt
+- docs/milestones/M01/evidence/local-demo-results.json
 
-This document will be updated with real test outcomes
-after the milestone is completed.
+## Verification Summary
+
+- Automated tests: 25 passed
+- Live demonstration scenarios: 4 verified
+- Ruff lint: Passed
+- Ruff formatting: Passed
+- Production deployment: Not performed
+- GitHub CI: Not yet implemented
+
+## Limitations
+
+These results demonstrate successful testing of the defined
+Milestone 1 functionality, not complete security assurance,
+formal coverage measurement or production readiness.
+
+AWS account billing and retained infrastructure are outside
+the scope of this local milestone.
