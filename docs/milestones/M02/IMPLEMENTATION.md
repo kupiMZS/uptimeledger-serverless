@@ -154,9 +154,7 @@ if (
     or not math.isfinite(event.latency_ms)
     or event.latency_ms < 0
 ):
-    raise IncidentError(
-        "latency_ms must be finite and nonnegative"
-    )
+    raise IncidentError("latency_ms must be finite and nonnegative")
 ~~~
 
 This rejects negative latency, NaN, infinity,
