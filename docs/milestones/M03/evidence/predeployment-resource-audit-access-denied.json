@@ -1,0 +1,17 @@
+{
+  "milestone": "M03",
+  "checked_utc": "2026-12-01T17:54:20.178341+00:00",
+  "account_suffix": "3126",
+  "principal_type": "IAM user",
+  "region_checked": "ap-south-1",
+  "proposed_stack_name": "uptimeledger-m03-dev",
+  "resource_checks": {
+    "CloudFormation stack": "NOT_FOUND",
+    "EventBridge bus": "UNKNOWN (AccessDeniedException)",
+    "SQS processing queue": "NOT_FOUND",
+    "SQS dead-letter queue": "NOT_FOUND",
+    "DynamoDB table": "UNKNOWN (AccessDeniedException)"
+  },
+  "aws_resources_modified": false,
+  "deployment_authorized": false
+}
