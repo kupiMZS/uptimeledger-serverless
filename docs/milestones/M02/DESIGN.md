@@ -1,6 +1,6 @@
 # 🏗️ M02 — Incident Intelligence Design
 
-> **Document status:** Implemented local design; final PR review pending
+> **Document status:** Implemented local design; PR #6 merged
 >
 > **Implementation status:** Locally implemented and verified
 >
@@ -379,9 +379,8 @@ is required for M02.
 
 ## 18. Design Acceptance
 
-The design will be accepted when implementation
-and automated tests confirm the specified transitions,
-event contracts, ordering rules, monitor isolation,
-and incident signal behavior.
+The local design was verified through the M02
+implementation and automated testing.
 
-Actual results must be recorded in the M02 test report.
+The actual results are recorded in TEST_REPORT.md.
+PR #6 was merged into main as commit `7855e56`.

@@ -1,6 +1,6 @@
 # 🧠 M02 — Incident Intelligence & State Machine
 
-> **Status:** Review-ready — pull-request merge pending
+> **Status:** Completed — merged via PR #6
 >
 > **Development mode:** Local Python
 >
@@ -11,7 +11,7 @@
 M01 introduced a monitoring engine that determines whether
 an HTTP endpoint is healthy during one observation.
 
-M02 will interpret a sequence of observations and decide
+M02 interprets a sequence of observations and decide
 when an incident should open, remain active, or resolve.
 
 This is the foundation for future alerting and reporting.
@@ -22,14 +22,14 @@ This is the foundation for future alerting and reporting.
 - Implement deterministic state transitions.
 - Confirm outages after consecutive failures.
 - Confirm recovery after consecutive successes.
-- Prevent duplicate incident notifications.
+- Prevent duplicate local incident signals.
 - Handle duplicate, stale, conflicting and missing events.
 - Maintain independent state for each monitored service.
 - Establish structured observation contracts.
 - Verify normal and exceptional behavior using pytest.
 - Keep all implementation and testing local.
 
-## 3. Planned State Machine
+## 3. Implemented State Machine
 
 ~~~mermaid
 stateDiagram-v2
@@ -53,7 +53,7 @@ stateDiagram-v2
 | DOWN | Confirmed outage; incident active |
 | RECOVERING | Service responding again; recovery not confirmed |
 
-## 4. Planned Architecture
+## 4. Local Architecture and Future Integrations
 
 ~~~mermaid
 flowchart LR
@@ -127,7 +127,7 @@ M02 can be accepted only when:
 | Python implementation | Implemented and locally verified |
 | Automated test execution | 56 M02 tests passed |
 | Evidence collection | Recorded in evidence/ |
-| Completion review | Drafted; PR pending |
+| Completion review | Completed — PR #6 merged |
 
 ## 9. Boundaries
 
@@ -139,7 +139,7 @@ cloud persistence are future engineering responsibilities.
 
 ## 10. Completion Decision
 
-**Local acceptance passed; PR merge is pending.**
+**Completed for the defined local M02 scope.**
 
-Acceptance will be based on actual test results,
-documentation evidence and pull-request review.
+Acceptance is supported by recorded local test results,
+documentation evidence and merged GitHub PR #6.

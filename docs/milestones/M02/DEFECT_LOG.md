@@ -1,7 +1,7 @@
 # M02 — Defect and Corrective Action Log
 
 **Milestone:** Incident Intelligence
-**Review status:** Prepared for pull-request review
+**Review status:** Closed for the defined local M02 scope
 **Scope:** Application testing and documentation quality
 
 ## 1. Evidence Policy
@@ -100,4 +100,4 @@ Observed documentation findings have corrective actions.
 
 Local M02 functional verification passed.
 
-Final milestone review and pull-request merge remain pending.
+M02 was merged through GitHub PR #6 as `7855e56`.

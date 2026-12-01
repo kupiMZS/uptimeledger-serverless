@@ -195,5 +195,6 @@ M02: 56 passing executions.
 
 Full regression: 81 passing executions.
 
-Final milestone acceptance remains pending
-documentation review and pull-request merge.
+The local testing criteria passed, and the milestone
+was merged through GitHub PR #6 as `7855e56`.
+No GitHub automated checks were reported.

@@ -94,7 +94,7 @@ Measurements come from actual executions.
 Planned designs must be labeled as planned.
 
 
-## M02 — Incident Intelligence (In Progress)
+## M02 — Incident Intelligence (Completed)
 
 - [Milestone Overview](milestones/M02/README.md)
 - [Detailed Design](milestones/M02/DESIGN.md)
@@ -107,4 +107,4 @@ Planned designs must be labeled as planned.
 - [M02 Cost Review](milestones/M02/COST_REVIEW.md)
 - [M02 Completion Report](milestones/M02/COMPLETION_REPORT.md)
 
-M02 local implementation and verification are complete; PR review is pending.
+M02 local implementation and verification are complete. PR #6 was merged as `7855e56`.
