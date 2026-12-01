@@ -44,3 +44,49 @@ All 25 recorded pytest case instances map to these 14 scenario groups.
 
 No formal branch-coverage percentage, CI workflow result, production HTTPS
 deployment, complete SSRF assessment, or AWS billing audit is claimed.
+
+---
+
+## M02 — Planned Requirements Traceability
+
+**Status:** Requirements and test planning in progress.
+
+**Implementation:** Not started.
+
+**Test execution:** Not started.
+
+### Functional requirements
+
+| Requirement | Planned test cases | Status |
+|---|---|---|
+| FR-M2-01 Observation contract | TC-M2-16 to 21 | Planned |
+| FR-M2-02 Incident states | TC-M2-01 | Planned |
+| FR-M2-03 Failure confirmation | TC-M2-02, 03, 04, 06, 24 | Planned |
+| FR-M2-04 Recovery confirmation | TC-M2-05, 07, 08, 24 | Planned |
+| FR-M2-05 Recovery interruption | TC-M2-09, 25, 26 | Planned |
+| FR-M2-06 Duplicate protection | TC-M2-10, 27 | Planned |
+| FR-M2-07 Event ordering | TC-M2-11, 12, 13, 28 | Planned |
+| FR-M2-08 Monitor isolation | TC-M2-14, 15 | Planned |
+| FR-M2-09 Deterministic engine | TC-M2-22 | Planned |
+| FR-M2-10 M01 integration | TC-M2-23 | Planned |
+
+### Nonfunctional requirements
+
+| Requirement | Planned verification |
+|---|---|
+| NFR-M2-01 Offline testing | Local pytest execution |
+| NFR-M2-02 Code quality | Ruff lint and format checks |
+| NFR-M2-03 Idempotency | Duplicate and retry scenarios |
+| NFR-M2-04 Data validation | Negative and boundary tests |
+| NFR-M2-05 Security and cost | Local-only implementation review |
+| NFR-M2-06 Reproducibility | uv environment and regression suite |
+
+### Evidence policy
+
+All M02 mappings above are planned.
+
+Actual pytest test names, execution results, defects
+and evidence will be recorded after implementation.
+
+See the [M02 Test Plan](../milestones/M02/TEST_PLAN.md)
+and [M02 Design](../milestones/M02/DESIGN.md).
