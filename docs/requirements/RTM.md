@@ -44,3 +44,61 @@ All 25 recorded pytest case instances map to these 14 scenario groups.
 
 No formal branch-coverage percentage, CI workflow result, production HTTPS
 deployment, complete SSRF assessment, or AWS billing audit is claimed.
+
+---
+
+## M02 — Verified Requirements Traceability
+
+**Status:** Locally implemented and tested; PR review pending.
+
+**Technical evidence date:** December 1, 2026.
+
+## Functional Requirements
+
+| Requirement | Test groups | Verification |
+|---|---|---|
+| FR-M2-01 Observation contract | TC-M2-16 through 21 | Passed |
+| FR-M2-02 State model | TC-M2-01 through 09 | Passed |
+| FR-M2-03 Failure confirmation | TC-M2-02, 03, 04, 06, 24 | Passed |
+| FR-M2-04 Recovery confirmation | TC-M2-05, 07, 08, 24 | Passed |
+| FR-M2-05 Interrupted recovery | TC-M2-09, 25, 26 | Passed |
+| FR-M2-06 Duplicate protection | TC-M2-10, 27 | Passed |
+| FR-M2-07 Ordering | TC-M2-11, 12, 13, 28 | Passed |
+| FR-M2-08 Monitor isolation | TC-M2-14, 15 | Passed |
+| FR-M2-09 Determinism | TC-M2-22 | Passed |
+| FR-M2-10 M01 integration | TC-M2-23 and integration test | Passed |
+
+## Nonfunctional Requirements
+
+| Requirement | Verification | Status |
+|---|---|---|
+| NFR-M2-01 Offline testability | Local pytest execution | Passed |
+| NFR-M2-02 Code quality | Ruff lint and format | Passed |
+| NFR-M2-03 Idempotent decisions | TC-M2-10, 27 and timeline | Passed for local scope |
+| NFR-M2-04 Data validation | TC-M2-16 through 21 | Passed for tested inputs |
+| NFR-M2-05 Security and cost | No AWS dependency in M02 engine | Local design verified |
+| NFR-M2-06 Reproducibility | uv and recorded environment | Verified in current environment |
+
+## Actual Execution
+
+- 28 planned test scenario groups mapped.
+- 56 M02 automated executions passed.
+- 81 full regression executions passed.
+- Ruff lint and formatting passed.
+- Local incident demonstration verified OPEN and RESOLVED.
+
+## Evidence
+
+- [M02 Test Report](../milestones/M02/TEST_REPORT.md)
+- [M02 Implementation](../milestones/M02/IMPLEMENTATION.md)
+- [M02 pytest evidence](../milestones/M02/evidence/pytest-m02.txt)
+- [Regression evidence](../milestones/M02/evidence/pytest-regression.txt)
+- [Timeline evidence](../milestones/M02/evidence/incident-timeline.json)
+
+## Limitations
+
+This RTM establishes local verification only.
+
+It does not claim distributed exactly-once delivery,
+cloud persistence, production security certification,
+or full historical event deduplication.

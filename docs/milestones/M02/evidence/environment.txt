@@ -1,0 +1,19 @@
+M02 Environment and Version Evidence
+Captured UTC: 2026-12-01T14:12:53.649236+00:00
+Platform: Linux-7.0.0-44-generic-x86_64-with-glibc2.43
+Branch: feat/m02-incident-intelligence
+
+$ git rev-parse HEAD
+d3dbf35798bf742c289d0bfa7008e9666251ca4e
+
+$ uv --version
+uv 0.13.0 (x86_64-unknown-linux-gnu)
+
+$ uv run python --version
+Python 3.15.2
+
+$ uv run pytest --version
+pytest 9.2.0
+
+$ uv run ruff --version
+ruff 0.17.6

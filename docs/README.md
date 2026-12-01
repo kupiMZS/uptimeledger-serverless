@@ -31,6 +31,7 @@ flowchart TD
 - [Project Charter](PROJECT_CHARTER.md)
 - [M00 — Project Initiation](milestones/M00/README.md)
 - [M01 — HTTP Monitoring](milestones/M01/README.md)
+- [M02 — Incident Intelligence](milestones/M02/README.md)
 
 ## Requirements Engineering
 
@@ -91,3 +92,19 @@ cloud costs, deployment outcomes or coverage percentages.
 Measurements come from actual executions.
 
 Planned designs must be labeled as planned.
+
+
+## M02 — Incident Intelligence (In Progress)
+
+- [Milestone Overview](milestones/M02/README.md)
+- [Detailed Design](milestones/M02/DESIGN.md)
+- [Learning Guide](milestones/M02/LEARNING_GUIDE.md)
+- [STLC Test Plan](milestones/M02/TEST_PLAN.md)
+- [M02 Implementation](milestones/M02/IMPLEMENTATION.md)
+- [M02 Test Report](milestones/M02/TEST_REPORT.md)
+- [M02 Defect Log](milestones/M02/DEFECT_LOG.md)
+- [M02 Security Review](milestones/M02/SECURITY_REVIEW.md)
+- [M02 Cost Review](milestones/M02/COST_REVIEW.md)
+- [M02 Completion Report](milestones/M02/COMPLETION_REPORT.md)
+
+M02 local implementation and verification are complete; PR review is pending.
