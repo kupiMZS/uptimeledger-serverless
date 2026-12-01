@@ -47,46 +47,58 @@ deployment, complete SSRF assessment, or AWS billing audit is claimed.
 
 ---
 
-## M02 — Planned Requirements Traceability
+## M02 — Verified Requirements Traceability
 
-**Status:** Requirements and test planning in progress.
+**Status:** Locally implemented and tested; PR review pending.
 
-**Implementation:** Not started.
+**Technical evidence date:** December 1, 2026.
 
-**Test execution:** Not started.
+## Functional Requirements
 
-### Functional requirements
-
-| Requirement | Planned test cases | Status |
+| Requirement | Test groups | Verification |
 |---|---|---|
-| FR-M2-01 Observation contract | TC-M2-16 to 21 | Planned |
-| FR-M2-02 Incident states | TC-M2-01 | Planned |
-| FR-M2-03 Failure confirmation | TC-M2-02, 03, 04, 06, 24 | Planned |
-| FR-M2-04 Recovery confirmation | TC-M2-05, 07, 08, 24 | Planned |
-| FR-M2-05 Recovery interruption | TC-M2-09, 25, 26 | Planned |
-| FR-M2-06 Duplicate protection | TC-M2-10, 27 | Planned |
-| FR-M2-07 Event ordering | TC-M2-11, 12, 13, 28 | Planned |
-| FR-M2-08 Monitor isolation | TC-M2-14, 15 | Planned |
-| FR-M2-09 Deterministic engine | TC-M2-22 | Planned |
-| FR-M2-10 M01 integration | TC-M2-23 | Planned |
+| FR-M2-01 Observation contract | TC-M2-16 through 21 | Passed |
+| FR-M2-02 State model | TC-M2-01 through 09 | Passed |
+| FR-M2-03 Failure confirmation | TC-M2-02, 03, 04, 06, 24 | Passed |
+| FR-M2-04 Recovery confirmation | TC-M2-05, 07, 08, 24 | Passed |
+| FR-M2-05 Interrupted recovery | TC-M2-09, 25, 26 | Passed |
+| FR-M2-06 Duplicate protection | TC-M2-10, 27 | Passed |
+| FR-M2-07 Ordering | TC-M2-11, 12, 13, 28 | Passed |
+| FR-M2-08 Monitor isolation | TC-M2-14, 15 | Passed |
+| FR-M2-09 Determinism | TC-M2-22 | Passed |
+| FR-M2-10 M01 integration | TC-M2-23 and integration test | Passed |
 
-### Nonfunctional requirements
+## Nonfunctional Requirements
 
-| Requirement | Planned verification |
-|---|---|
-| NFR-M2-01 Offline testing | Local pytest execution |
-| NFR-M2-02 Code quality | Ruff lint and format checks |
-| NFR-M2-03 Idempotency | Duplicate and retry scenarios |
-| NFR-M2-04 Data validation | Negative and boundary tests |
-| NFR-M2-05 Security and cost | Local-only implementation review |
-| NFR-M2-06 Reproducibility | uv environment and regression suite |
+| Requirement | Verification | Status |
+|---|---|---|
+| NFR-M2-01 Offline testability | Local pytest execution | Passed |
+| NFR-M2-02 Code quality | Ruff lint and format | Passed |
+| NFR-M2-03 Idempotent decisions | TC-M2-10, 27 and timeline | Passed for local scope |
+| NFR-M2-04 Data validation | TC-M2-16 through 21 | Passed for tested inputs |
+| NFR-M2-05 Security and cost | No AWS dependency in M02 engine | Local design verified |
+| NFR-M2-06 Reproducibility | uv and recorded environment | Verified in current environment |
 
-### Evidence policy
+## Actual Execution
 
-All M02 mappings above are planned.
+- 28 planned test scenario groups mapped.
+- 56 M02 automated executions passed.
+- 81 full regression executions passed.
+- Ruff lint and formatting passed.
+- Local incident demonstration verified OPEN and RESOLVED.
 
-Actual pytest test names, execution results, defects
-and evidence will be recorded after implementation.
+## Evidence
 
-See the [M02 Test Plan](../milestones/M02/TEST_PLAN.md)
-and [M02 Design](../milestones/M02/DESIGN.md).
+- [M02 Test Report](../milestones/M02/TEST_REPORT.md)
+- [M02 Implementation](../milestones/M02/IMPLEMENTATION.md)
+- [M02 pytest evidence](../milestones/M02/evidence/pytest-m02.txt)
+- [Regression evidence](../milestones/M02/evidence/pytest-regression.txt)
+- [Timeline evidence](../milestones/M02/evidence/incident-timeline.json)
+
+## Limitations
+
+This RTM establishes local verification only.
+
+It does not claim distributed exactly-once delivery,
+cloud persistence, production security certification,
+or full historical event deduplication.

@@ -100,5 +100,7 @@ Planned designs must be labeled as planned.
 - [Detailed Design](milestones/M02/DESIGN.md)
 - [Learning Guide](milestones/M02/LEARNING_GUIDE.md)
 - [STLC Test Plan](milestones/M02/TEST_PLAN.md)
+- [M02 Implementation](milestones/M02/IMPLEMENTATION.md)
+- [M02 Test Report](milestones/M02/TEST_REPORT.md)
 
 M02 implementation and verification results are pending.

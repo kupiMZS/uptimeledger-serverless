@@ -1,6 +1,6 @@
 # 🧠 M02 — Incident Intelligence & State Machine
 
-> **Status:** In progress — requirements and design phase
+> **Status:** In progress — verification and documentation closeout
 >
 > **Development mode:** Local Python
 >
@@ -75,6 +75,8 @@ integration points, not current functionality.
 |---|---|
 | [System Requirements](../../requirements/SRS.md) | Functional and nonfunctional requirements |
 | [Detailed Design](DESIGN.md) | Algorithms, state contracts and diagrams |
+| [Implementation](IMPLEMENTATION.md) | Actual Python architecture and source explanations |
+| [Test Report](TEST_REPORT.md) | Recorded STLC results and evidence |
 | [Learning Guide](LEARNING_GUIDE.md) | Beginner-friendly concepts and examples |
 | [Test Plan](TEST_PLAN.md) | Planned STLC scenarios and acceptance criteria |
 | [Project RTM](../../requirements/RTM.md) | Requirement-to-test traceability |
@@ -118,9 +120,9 @@ M02 can be accepted only when:
 | Requirements engineering | In progress |
 | Architecture and contracts | In progress |
 | STLC planning | In progress |
-| Python implementation | Not started |
-| Automated test execution | Not started |
-| Evidence collection | Not started |
+| Python implementation | Implemented and locally verified |
+| Automated test execution | 56 M02 tests passed |
+| Evidence collection | Recorded in evidence/ |
 | Completion review | Not started |
 
 ## 9. Boundaries

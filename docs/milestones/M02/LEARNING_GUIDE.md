@@ -4,7 +4,7 @@
 >
 > **Topic:** Finite state machines, event processing and idempotency
 >
-> **Status:** Conceptual guide — implementation pending
+> **Status:** Implementation verified locally — learning guide being updated
 
 ## 1. What Are We Building?
 
