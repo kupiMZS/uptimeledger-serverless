@@ -6,7 +6,7 @@
 >
 > **Initiation phase:** Milestone 0
 >
-> **Status:** Scope established; retrospective charter awaiting review
+> **Status:** Initiation baseline documented; retrospective charter merged in PR #3
 
 ---
 

@@ -1,6 +1,6 @@
 # M00 — Project Initiation & Engineering Foundation
 
-**Status:** Retrospective documentation prepared for review
+**Status:** Completed — retrospective documentation merged via PR #3 (December 1, 2026)
 
 ## Overview
 
@@ -79,6 +79,6 @@ Cloud infrastructure belongs to later milestones.
 
 Historical repository setup is verified.
 
-This retrospective documentation requires review
-and merge before the M00 documentation closeout
-can be marked complete.
+The retrospective initiation records were merged
+in PR #3 (commit `9f4748d`). This status was
+reconciled in the subsequent documentation closeout.

@@ -27,6 +27,12 @@ The project will use:
 | TC-M1-06 | Invalid or unauthorized URL | Input rejected |
 | TC-M1-07 | Invalid monitor ID or timeout | Input rejected |
 | TC-M1-08 | Structured result | Correct fields generated |
+| TC-M1-09 | Real localhost HTTP responses | Status and classification correct |
+| TC-M1-10 | Real localhost timeout | Timeout recorded, unhealthy result |
+| TC-M1-11 | Real CLI subprocess | Exit code and JSON correct |
+| TC-M1-12 | CLI unit tests | Healthy/unhealthy JSON and exits correct |
+| TC-M1-13 | Invalid CLI URL | CLI exits with argument error 2 |
+| TC-M1-14 | Package import | Import succeeds |
 
 ## 4. Verification Commands
 
@@ -65,3 +71,17 @@ docs/milestones/M01/evidence/
 
 Test reports must contain observed outputs,
 not copied expected results.
+
+
+## 8. M01 Test Planning Supplement (Retrospective)
+
+TC-M1-09 through TC-M1-14 were documented after the original plan to
+reflect the integration, CLI, and import checks actually implemented.
+They must not be described as having been approved before execution.
+
+The exact observed 25 pytest case IDs, their grouped test-case mapping,
+expected outcomes, and execution results are recorded in the
+[M01 Test Report](../milestones/M01/TEST_REPORT.md).
+
+This project-wide plan is the testing-policy source of truth. The
+milestone report is the source of truth for actual test observations.
