@@ -1,0 +1,47 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ManageOnlyM03EventBus",
+      "Effect": "Allow",
+      "Action": [
+        "events:CreateEventBus",
+        "events:DescribeEventBus",
+        "events:DeleteEventBus",
+        "events:TagResource",
+        "events:ListTagsForResource"
+      ],
+      "Resource": "arn:aws:events:ap-south-1:ACCOUNT_ID:event-bus/uptimeledger-m03-dev-events"
+    },
+    {
+      "Sid": "ManageOnlyM03Queues",
+      "Effect": "Allow",
+      "Action": [
+        "sqs:CreateQueue",
+        "sqs:DeleteQueue",
+        "sqs:GetQueueUrl",
+        "sqs:GetQueueAttributes",
+        "sqs:SetQueueAttributes",
+        "sqs:TagQueue",
+        "sqs:ListQueueTags"
+      ],
+      "Resource": [
+        "arn:aws:sqs:ap-south-1:ACCOUNT_ID:uptimeledger-m03-dev-processing",
+        "arn:aws:sqs:ap-south-1:ACCOUNT_ID:uptimeledger-m03-dev-dlq"
+      ]
+    },
+    {
+      "Sid": "ManageOnlyM03Table",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:CreateTable",
+        "dynamodb:DescribeTable",
+        "dynamodb:DeleteTable",
+        "dynamodb:TagResource",
+        "dynamodb:ListTagsOfResource",
+        "dynamodb:DescribeContinuousBackups"
+      ],
+      "Resource": "arn:aws:dynamodb:ap-south-1:ACCOUNT_ID:table/uptimeledger-m03-dev-monitor-state"
+    }
+  ]
+}
