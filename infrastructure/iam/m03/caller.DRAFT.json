@@ -31,6 +31,9 @@
         },
         "Null": {
           "cloudformation:ResourceTypes": "false"
+        },
+        "StringLike": {
+          "cloudformation:ChangeSetName": "uptimeledger-m03-*"
         }
       }
     },
@@ -38,9 +41,6 @@
       "Sid": "OperateOnlyM03Stack",
       "Effect": "Allow",
       "Action": [
-        "cloudformation:DescribeChangeSet",
-        "cloudformation:ExecuteChangeSet",
-        "cloudformation:DeleteChangeSet",
         "cloudformation:DescribeStacks",
         "cloudformation:DescribeStackEvents",
         "cloudformation:ListStackResources",
@@ -79,6 +79,24 @@
       "Condition": {
         "StringEquals": {
           "aws:RequestedRegion": "ap-south-1"
+        }
+      }
+    },
+    {
+      "Sid": "OperateOnlyNamedM03ChangeSets",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:DeleteChangeSet",
+        "cloudformation:DescribeChangeSet",
+        "cloudformation:ExecuteChangeSet"
+      ],
+      "Resource": "arn:aws:cloudformation:ap-south-1:ACCOUNT_ID:stack/uptimeledger-m03-dev/*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "ap-south-1"
+        },
+        "StringLike": {
+          "cloudformation:ChangeSetName": "uptimeledger-m03-*"
         }
       }
     }

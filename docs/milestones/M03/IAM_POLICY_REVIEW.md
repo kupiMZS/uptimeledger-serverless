@@ -135,3 +135,32 @@ uptimeledger-m03-* naming convention.
 The draft is not approved for AWS use.
 
 **NO DEPLOYMENT AUTHORIZED.**
+
+## 10. Change-Set Execution Boundary
+
+The caller policy now restricts change-set names
+to the uptimeledger-m03-* naming convention.
+
+The restriction applies to:
+
+- CreateChangeSet
+- DescribeChangeSet
+- ExecuteChangeSet
+- DeleteChangeSet
+
+Stack inspection and deletion permissions remain
+in the separate stack-operation statement.
+
+The CloudFormation ResourceTypes restriction
+remains required for change-set creation.
+
+This is a draft policy-level restriction.
+Actual AWS authorization has not been tested.
+
+Existing broader IAM permissions may bypass
+restrictions expressed only as Allow statements.
+
+Role trust, effective permissions, and deployment
+behavior require further independent review.
+
+**NO DEPLOYMENT AUTHORIZED.**
