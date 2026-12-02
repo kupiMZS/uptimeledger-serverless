@@ -224,3 +224,83 @@ The M03 deployment requires its own:
 - Explicit deployment authorization
 
 **M03 DEPLOYMENT REMAINS BLOCKED.**
+
+## 10. Proposed M03 Controlled Test Budget
+
+> Status: PROPOSED — not authorized
+
+### 10.1 Test Scope
+
+| Setting | Proposed limit |
+|---|---|
+| AWS Region | ap-south-1 |
+| Stack | uptimeledger-m03-dev |
+| Native resources | 4 |
+| Maximum planned duration | 2 hours |
+| Application event publishing | 0 events |
+| Application SQS messages | 0 |
+| DynamoDB application item writes | 0 |
+| Scheduled workloads | None |
+| Continuous traffic generation | None |
+
+The test will create, inspect and remove the four
+CloudFormation resources.
+
+Control-plane and inspection API calls may still
+generate billable usage.
+
+### 10.2 Pricing Model
+
+| Service | Relevant charge drivers |
+|---|---|
+| CloudFormation | No additional native AWS resource-provider charge |
+| EventBridge Classic | Published events and applicable features |
+| SQS Standard | API requests and applicable data transfer |
+| DynamoDB On-demand | Read/write units, storage and optional features |
+
+No paid monitoring, backups or additional
+infrastructure are authorized by this proposal.
+
+### 10.3 Pricing Verification Required
+
+Before approval, confirm:
+
+- Mumbai-specific applicable unit prices
+- Whether the proposed EventBridge resource is Classic
+- Remaining account-level SQS Free Tier allowance
+- DynamoDB table class and storage assumptions
+- Promotional-credit applicability and expiration
+- Existing account spending and budget alerts
+- An acceptable incremental-spending allowance
+
+No numerical AWS charge estimate has been approved.
+
+### 10.4 Execution Constraints
+
+- One temporary stack only
+- No application messages or event publishing
+- No scheduled jobs or continuous workloads
+- Manual supervision throughout the live test
+- No unrelated resource modifications
+- Stack teardown after approved verification
+- Independent residual-resource audit
+- Billing review after the test
+
+The two-hour limit is a planning target,
+not an automated shutdown mechanism.
+
+### 10.5 Decision
+
+Cost review is partially complete.
+
+Regional prices, account-level allowances and
+the incremental-spending allowance require final review.
+
+**NO DEPLOYMENT AUTHORIZED.**
+
+### 10.6 Pricing References
+
+- https://aws.amazon.com/cloudformation/pricing/
+- https://aws.amazon.com/eventbridge/pricing/
+- https://aws.amazon.com/sqs/pricing/
+- https://aws.amazon.com/dynamodb/pricing/
