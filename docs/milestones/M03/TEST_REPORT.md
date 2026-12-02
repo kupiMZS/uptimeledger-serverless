@@ -133,3 +133,32 @@ or 96-test regression count.
 
 TC-M3-17 through TC-M3-20 remain pending.
 No stack has been deployed.
+
+## 10. Mumbai Regional Predeployment Validation
+
+After the original offline test run, the template
+was validated specifically for ap-south-1.
+
+Observed results:
+
+| Check | Result |
+|---|---|
+| Regional cfn-lint | PASS |
+| AWS CloudFormation ValidateTemplate | PASS |
+| M03 unit tests | 15 passed |
+| AWS infrastructure deployment | Not performed |
+
+An initial command-line invocation failed because
+the template path was interpreted as an additional
+argument to the region option. The command was
+corrected using the explicit `-t` template option.
+
+Evidence:
+- [Successful validation](evidence/predeployment-validation-mumbai.txt)
+- [Failed command](evidence/predeployment-validation-mumbai-failed-command.txt)
+- [Screenshot M03-20](evidence/screenshots/20-mumbai-cloudformation-validation.png)
+
+These checks do not establish successful stack deployment
+or authorize creating AWS resources.
+
+**Cloud verification and M03 acceptance remain pending.**

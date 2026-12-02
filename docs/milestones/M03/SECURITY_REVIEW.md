@@ -96,3 +96,27 @@ Evidence:
 - [Verified AWS inventory](evidence/predeployment-resource-audit-verified.json)
 
 **Live AWS security verification remains pending.**
+
+## 9. IAM Policy Inventory Access Limitation
+
+During the predeployment IAM review, the AWS CLI
+operation `iam:ListAttachedUserPolicies` returned
+AccessDenied because no identity-based policy allowed
+the operation.
+
+The script stopped before attempting
+`iam:ListUserPolicies`.
+
+Previously captured IAM Console evidence shows the
+directly attached policies and inline policies visible
+at the time of inspection. This does not constitute
+a complete effective-permissions evaluation.
+
+No additional IAM permission was granted solely
+to resolve this inventory limitation.
+
+Further review is required before deployment,
+including the actual CloudFormation execution
+permissions and underlying service permissions.
+
+**Deployment authorization remains blocked.**

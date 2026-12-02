@@ -1,0 +1,101 @@
+# M03 — Deployment and Teardown Plan
+
+> Status: DRAFT — not executed
+>
+> Region: ap-south-1
+>
+> Stack: uptimeledger-m03-dev
+
+## 1. Purpose
+
+Prepare a safe deployment lifecycle, validation
+process and complete resource cleanup procedure.
+
+## 2. Predeployment Checklist
+
+- Verify AWS account and Mumbai Region
+- Review current AWS pricing and budget safeguards
+- Review deployment IAM permissions
+- Confirm the intended resource inventory
+- Validate CloudFormation template
+- Record expected test workload and duration
+- Review the proposed change set
+- Obtain explicit deployment authorization
+
+## 3. Planned Resource Inventory
+
+| Resource | Name |
+|---|---|
+| EventBridge | uptimeledger-m03-dev-events |
+| Processing SQS | uptimeledger-m03-dev-processing |
+| Dead-letter SQS | uptimeledger-m03-dev-dlq |
+| DynamoDB | uptimeledger-m03-dev-monitor-state |
+
+All four resources define DeletionPolicy: Delete
+and UpdateReplacePolicy: Delete.
+
+DynamoDB deletion protection and point-in-time
+recovery are disabled for disposable development.
+
+## 4. Live Verification After Approval
+
+1. Verify CloudFormation CREATE_COMPLETE
+2. Record actual stack and resource IDs
+3. Inspect the custom EventBridge bus
+4. Verify both encrypted SQS queues
+5. Verify SQS redrive and dead-letter settings
+6. Verify DynamoDB partition key and billing mode
+7. Confirm no unapproved resources were created
+8. Save terminal and AWS Console evidence
+
+## 5. Planned Teardown
+
+Only after separate approval, the intended
+AWS CLI operations would be:
+
+~~~bash
+aws cloudformation delete-stack \
+  --stack-name uptimeledger-m03-dev \
+  --region ap-south-1
+
+aws cloudformation wait stack-delete-complete \
+  --stack-name uptimeledger-m03-dev \
+  --region ap-south-1
+~~~
+
+These lines document the intended operations.
+They are not authorized commands for execution now.
+
+## 6. Residual Resource Audit
+
+After approved deletion, independently verify:
+
+- CloudFormation stack status
+- EventBridge bus absence
+- Processing SQS queue absence
+- Dead-letter SQS queue absence
+- DynamoDB table absence
+
+Do not interpret AccessDenied as proof of absence.
+
+Any separately created IAM execution role
+requires its own lifecycle and cleanup review.
+
+## 7. Failure Handling
+
+For failed creation or deletion:
+
+- Inspect CloudFormation events
+- Identify the failing logical resource
+- Inspect remaining AWS resources
+- Record the actual failure
+- Avoid broad permission changes or forced cleanup
+- Obtain approval before manual remediation
+
+Never touch unrelated ALB, ASG or EC2 resources.
+
+## 8. Decision
+
+Live tests and teardown have not been executed.
+
+**NO DEPLOYMENT AUTHORIZED.**

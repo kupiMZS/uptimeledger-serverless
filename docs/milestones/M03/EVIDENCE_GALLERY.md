@@ -94,3 +94,10 @@ cloud costs were zero.
 ## Figure M03-19 — Independent EC2 inventory
 
 ![Figure M03-19](evidence/screenshots/19-aws-ec2-inventory.png)
+
+## Figure M03-20 — Mumbai Predeployment Validation
+
+Regional CloudFormation lint, AWS template validation,
+and 15 automated M03 tests passed.
+
+![Figure M03-20](evidence/screenshots/20-mumbai-cloudformation-validation.png)
