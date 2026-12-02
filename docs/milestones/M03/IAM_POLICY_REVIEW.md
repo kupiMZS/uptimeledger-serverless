@@ -112,3 +112,26 @@ They are not certified as complete or least-privilege
 AWS deployment policies.
 
 **NO DEPLOYMENT AUTHORIZED.**
+
+## 9. IAM-02 Draft Refinement
+
+The caller draft now separates CloudFormation tagging
+from general stack operations.
+
+TagResource and UntagResource are restricted to:
+
+- The intended M03 stack ARN
+- Change-set ARNs named uptimeledger-m03-*
+
+All operations remain restricted to ap-south-1.
+
+IAM-02 is partially addressed at the policy-design
+level. API authorization and lifecycle behavior remain
+unverified.
+
+Future change-set names must follow the documented
+uptimeledger-m03-* naming convention.
+
+The draft is not approved for AWS use.
+
+**NO DEPLOYMENT AUTHORIZED.**

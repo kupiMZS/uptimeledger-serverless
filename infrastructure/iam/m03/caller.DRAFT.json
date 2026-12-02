@@ -45,9 +45,7 @@
         "cloudformation:DescribeStackEvents",
         "cloudformation:ListStackResources",
         "cloudformation:GetTemplate",
-        "cloudformation:DeleteStack",
-        "cloudformation:TagResource",
-        "cloudformation:UntagResource"
+        "cloudformation:DeleteStack"
       ],
       "Resource": "arn:aws:cloudformation:ap-south-1:ACCOUNT_ID:stack/uptimeledger-m03-dev/*",
       "Condition": {
@@ -64,6 +62,23 @@
       "Condition": {
         "StringEquals": {
           "iam:PassedToService": "cloudformation.amazonaws.com"
+        }
+      }
+    },
+    {
+      "Sid": "TagOnlyM03StackAndChangeSets",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:TagResource",
+        "cloudformation:UntagResource"
+      ],
+      "Resource": [
+        "arn:aws:cloudformation:ap-south-1:ACCOUNT_ID:stack/uptimeledger-m03-dev/*",
+        "arn:aws:cloudformation:ap-south-1:ACCOUNT_ID:changeSet/uptimeledger-m03-*/*"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "ap-south-1"
         }
       }
     }
