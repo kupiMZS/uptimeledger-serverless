@@ -86,3 +86,141 @@ alerts, current pricing, expected usage and teardown
 procedure must still be reviewed.
 
 **Cost authorization remains pending.**
+
+## 9. Verified AWS Account Cost Investigation
+
+### 9.1 Scope
+
+On 2026-12-02, the existing AWS account was inspected
+before any UptimeLedger M03 deployment.
+
+These findings concern pre-existing AWS resources.
+They are not evidence of M03 infrastructure charges.
+
+### 9.2 Billing Baseline
+
+AWS Console observations:
+
+| Measurement | Observed value |
+|---|---|
+| November 2026 cost before credits | USD 13.86 |
+| Early December 2026 cost before credits | USD 0.31 |
+| Selected-period total before credits | USD 14.18 |
+| Estimated remaining AWS credits | USD 157.22 |
+| Active AWS budgets | 2 |
+| Monthly cost budget | USD 3.40 |
+| Monthly budget forecast | USD 33.36 |
+| Budget notification recipient | Active (legacy) |
+
+AWS Billing Home displayed a different forecast of
+USD 23.86. These forecasts were observed in different
+views and are not treated as actual charges.
+
+Displayed totals may differ slightly due to rounding.
+
+### 9.3 Budget Notification Assessment
+
+The monthly cost budget has three alerts:
+
+- Actual spending greater than 85%: not exceeded
+- Forecasted spending greater than 100%: exceeded
+- Actual spending greater than 100%: not exceeded
+
+The existing notification recipient was listed as
+Active (legacy).
+
+No automatic budget action was observed in the
+reviewed alert configuration.
+
+A budget alert is not a hard spending cap.
+
+### 9.4 Service-Level Cost Investigation
+
+Cost Explorer was configured to exclude Credit and
+group charges by Service.
+
+Major charges in the selected period:
+
+| Service | Displayed cost (USD) |
+|---|---:|
+| Elastic Load Balancing | 3.44 |
+| EC2 Instances | 3.44 |
+| VPC | 3.00 |
+| EC2-Other | 2.93 |
+| Key Management Service | 1.25 |
+| S3 | 0.11 |
+
+These figures describe historical account-level
+charges, not charges produced by UptimeLedger M03.
+
+### 9.5 Existing Load Balancer
+
+Read-only AWS inspection identified an existing
+Application Load Balancer:
+
+- Name: ubuntu-machine-group-1
+- Region: ap-south-1
+- State: Active
+- Scheme: Internet-facing
+- HTTP listener: Port 80
+- Target group: ubuntu-machine-group-1
+- Registered target count: 0
+
+Cost Explorer reported APS3-LoadBalancerUsage
+in the Mumbai Region.
+
+The investigation did not establish resource-level
+attribution for the entire historical ELB amount.
+
+### 9.6 Auto Scaling Dependency
+
+The existing Auto Scaling group ubuntu-machine-group
+references the load balancer's target group.
+
+Observed configuration:
+
+- Minimum capacity: 1
+- Desired capacity: 1
+- Maximum capacity: 5
+- Health-check type: ELB
+
+The following processes were suspended:
+
+- Launch
+- HealthCheck
+- ReplaceUnhealthy
+
+Auto Scaling reported an instance as InService and
+Healthy, but an EC2 lookup returned
+InvalidInstanceID.NotFound for that instance.
+
+A separate EC2 inventory returned no running instances
+in Mumbai and two stopped instances.
+
+This is an unresolved account-level configuration
+inconsistency. The historical scaling log also
+recorded launches, terminations and health-related
+instance replacement activity.
+
+### 9.7 Security and Cost Decision
+
+No existing load balancer, EC2 instance, Auto Scaling
+group, or other AWS resource was deleted or modified
+during this investigation.
+
+Ownership and permission to remove the existing
+environment remain unconfirmed.
+
+The old environment should be investigated separately
+before any cleanup action.
+
+The M03 deployment requires its own:
+
+- Current service-pricing review
+- Expected workload and spending assessment
+- Deployment IAM permission review
+- Change set inspection
+- Teardown and residual-resource verification plan
+- Explicit deployment authorization
+
+**M03 DEPLOYMENT REMAINS BLOCKED.**
