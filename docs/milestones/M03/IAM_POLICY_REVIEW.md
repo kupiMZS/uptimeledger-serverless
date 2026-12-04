@@ -164,3 +164,122 @@ Role trust, effective permissions, and deployment
 behavior require further independent review.
 
 **NO DEPLOYMENT AUTHORIZED.**
+
+
+## 10. Stack Deletion Role Binding and Trust Review
+
+### 10.1 DeleteStack restriction
+
+The cloudformation:DeleteStack permission is separated
+from general stack inspection and change-set operations.
+
+It is restricted to:
+
+- The uptimeledger-m03-dev stack ARN
+- The ap-south-1 Region
+- The exact uptimeledger-m03-cfn-execution role ARN
+
+The cloudformation:RoleArn condition must be satisfied
+when performing the stack deletion request.
+
+### 10.2 Execution-role reuse
+
+CloudFormation can continue using a service role
+associated with a stack for subsequent operations.
+
+Other principals with permissions to operate on that
+stack can use its associated service role even without
+iam:PassRole.
+
+Therefore, the execution role must remain least-privileged
+and access to the M03 stack must remain restricted.
+
+### 10.3 Trust-policy decision
+
+The standard CloudFormation service principal remains:
+
+cloudformation.amazonaws.com
+
+No aws:SourceArn or aws:SourceAccount condition is
+added without service-specific evidence that the
+ordinary CloudFormation stack role integration
+supports those conditions.
+
+The trust policy remains subject to final review.
+
+This refinement is a draft-policy improvement only.
+
+**NO DEPLOYMENT AUTHORIZED.**
+
+## 11. In-Place Update Lifecycle — Option A
+
+Status: DRAFT — pending final AWS authorization review.
+
+### 11.1 Approved lifecycle
+
+M03 supports CloudFormation-managed in-place updates
+for the four approved infrastructure resources.
+
+Resource replacements require a separate IAM review
+and authorization before changing exact resource ARNs.
+
+### 11.2 Additional execution permissions
+
+- events:UntagResource
+- sqs:UntagQueue
+- dynamodb:UpdateTable
+- dynamodb:UntagResource
+
+Tag-removal actions are separately scoped to the
+approved resource ARNs and to the Environment and
+Milestone tag keys.
+
+The Project tag cannot be removed through these
+new tag-removal statements.
+
+Existing tag-writing permissions are unchanged;
+these statements do not establish tag immutability.
+
+### 11.3 DynamoDB PITR decision
+
+PointInTimeRecoveryEnabled remains false in the
+reviewed M03 CloudFormation template.
+
+dynamodb:UpdateContinuousBackups is NOT granted.
+
+dynamodb:DescribeContinuousBackups remains available
+for inspection.
+
+This is a draft execution-role restriction, not a
+guarantee about other IAM principals or policies.
+
+CloudFormation lifecycle compatibility must still
+be verified before any real deployment.
+
+### 11.4 Update restrictions
+
+Only the exact M03 resource ARNs are permitted.
+
+A resource replacement with a different physical
+name requires explicit IAM policy review.
+
+dynamodb:UpdateTable and sqs:SetQueueAttributes
+can change configurations that affect cost or
+security; every change set requires review.
+
+Do not add direct cloudformation:UpdateStack
+permission to the caller policy.
+
+No application data-plane or IAM administration
+permissions are granted.
+
+### 11.5 Remaining risks
+
+- Existing broader AWS permissions require review
+- Effective IAM permissions are not yet verified
+- The initial and update lifecycles are not tested
+- IAM conditions are not a substitute for reviewed
+  CloudFormation templates and change sets
+- Current permissions are not authorized for AWS use
+
+**NO DEPLOYMENT AUTHORIZED.**

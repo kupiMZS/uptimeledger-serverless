@@ -35,13 +35,68 @@
       "Effect": "Allow",
       "Action": [
         "dynamodb:CreateTable",
-        "dynamodb:DescribeTable",
         "dynamodb:DeleteTable",
-        "dynamodb:TagResource",
+        "dynamodb:DescribeContinuousBackups",
+        "dynamodb:DescribeTable",
         "dynamodb:ListTagsOfResource",
-        "dynamodb:DescribeContinuousBackups"
+        "dynamodb:TagResource",
+        "dynamodb:UpdateTable"
       ],
       "Resource": "arn:aws:dynamodb:ap-south-1:ACCOUNT_ID:table/uptimeledger-m03-dev-monitor-state"
+    },
+    {
+      "Sid": "UntagOnlyM03EventBus",
+      "Effect": "Allow",
+      "Action": "events:UntagResource",
+      "Resource": "arn:aws:events:ap-south-1:ACCOUNT_ID:event-bus/uptimeledger-m03-dev-events",
+      "Condition": {
+        "ForAllValues:StringEquals": {
+          "aws:TagKeys": [
+            "Environment",
+            "Milestone"
+          ]
+        },
+        "Null": {
+          "aws:TagKeys": "false"
+        }
+      }
+    },
+    {
+      "Sid": "UntagOnlyM03Queues",
+      "Effect": "Allow",
+      "Action": "sqs:UntagQueue",
+      "Resource": [
+        "arn:aws:sqs:ap-south-1:ACCOUNT_ID:uptimeledger-m03-dev-processing",
+        "arn:aws:sqs:ap-south-1:ACCOUNT_ID:uptimeledger-m03-dev-dlq"
+      ],
+      "Condition": {
+        "ForAllValues:StringEquals": {
+          "aws:TagKeys": [
+            "Environment",
+            "Milestone"
+          ]
+        },
+        "Null": {
+          "aws:TagKeys": "false"
+        }
+      }
+    },
+    {
+      "Sid": "UntagOnlyM03Table",
+      "Effect": "Allow",
+      "Action": "dynamodb:UntagResource",
+      "Resource": "arn:aws:dynamodb:ap-south-1:ACCOUNT_ID:table/uptimeledger-m03-dev-monitor-state",
+      "Condition": {
+        "ForAllValues:StringEquals": {
+          "aws:TagKeys": [
+            "Environment",
+            "Milestone"
+          ]
+        },
+        "Null": {
+          "aws:TagKeys": "false"
+        }
+      }
     }
   ]
 }
