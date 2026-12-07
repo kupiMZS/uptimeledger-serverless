@@ -99,3 +99,29 @@ Never touch unrelated ALB, ASG or EC2 resources.
 Live tests and teardown have not been executed.
 
 **NO DEPLOYMENT AUTHORIZED.**
+
+## 9. Execution Role Requirement
+
+The restricted caller policy requires the approved
+CloudFormation execution role for stack deletion.
+
+Before any authorized teardown, verify the actual
+stack identity, account, region and execution role.
+
+The deletion request must explicitly include:
+
+    --role-arn "$EXECUTION_ROLE_ARN"
+
+The variable must resolve to the approved
+uptimeledger-m03-cfn-execution role ARN.
+
+The earlier illustrative deletion command is
+incomplete without this required role parameter.
+
+Use the controlled deployment runbook and the
+[recovery runbook](RECOVERY_RUNBOOK.DRAFT.md)
+when reviewing authorization and failure handling.
+
+Do not execute deletion until separately approved.
+
+**NO DEPLOYMENT AUTHORIZED.**

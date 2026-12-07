@@ -197,7 +197,7 @@ complete the M03 milestone.
 - Local infrastructure tests: passed
 - Draft IAM review: completed locally
 - CLI request structure: verified locally
-- Dedicated identity: not provisioned
+- Dedicated identity: provisioned; console role switching verified
 - Effective authorization: not verified
 - Deployment: not started
 - Teardown: not started

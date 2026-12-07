@@ -101,3 +101,49 @@ Regional CloudFormation lint, AWS template validation,
 and 15 automated M03 tests passed.
 
 ![Figure M03-20](evidence/screenshots/20-mumbai-cloudformation-validation.png)
+
+## M03 IAM Deployment Identity Evidence
+
+### Figure M03-21 - Restricted operator dashboard
+
+The restricted IAM operator encounters expected dashboard permission limitations.
+
+![Figure M03-21](evidence/screenshots/operator-dashboard-access-denied.png)
+
+### Figure M03-22 - Restricted operator policy access
+
+The operator cannot list IAM policies.
+
+![Figure M03-22](evidence/screenshots/iam/operator-listpolicies-denied.png)
+
+### Figure M03-23 - Deployer role trust relationship
+
+The deployer trust relationship requires MFA. Account identifiers are redacted.
+
+![Figure M03-23](evidence/screenshots/iam/deployer-role-trust-verified.png)
+
+### Figure M03-24 - Execution role policy attachment
+
+The restricted infrastructure inline policy is attached to the execution role.
+
+![Figure M03-24](evidence/screenshots/iam/execution-policy-attached.png)
+
+### Figure M03-25 - Successful deployer role switching
+
+The AWS Console shows the active M03 deployer role in Mumbai.
+
+![Figure M03-25](evidence/screenshots/iam/deployer-role-switch-verified.png)
+
+### Figure M03-26 - Wrong-region permission simulation
+
+The IAM simulator denies ValidateTemplate for the supplied us-east-1 request context.
+
+![Figure M03-26](evidence/screenshots/iam/validate-template-wrong-region-denied.png)
+
+### Evidence limitations
+
+These screenshots establish selected identity, policy-attachment and simulation observations.
+
+They do not establish successful infrastructure deployment or complete effective IAM authorization.
+
+**NO DEPLOYMENT AUTHORIZED.**

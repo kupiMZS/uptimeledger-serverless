@@ -304,3 +304,25 @@ the incremental-spending allowance require final review.
 - https://aws.amazon.com/eventbridge/pricing/
 - https://aws.amazon.com/sqs/pricing/
 - https://aws.amazon.com/dynamodb/pricing/
+
+## 11. Subsequent Cost Cleanup
+
+The 2026-12-07 cost cleanup review records the
+authorized retirement of the previously unused
+Application Load Balancer.
+
+See:
+
+- [AWS Cost Cleanup Review](evidence/AWS_COST_CLEANUP_REVIEW.md)
+
+The earlier investigation remains preserved as
+historical evidence.
+
+Two stopped EC2 instances and 38 GiB of provisioned
+EBS storage were still recorded after the cleanup.
+
+Current pricing, credit applicability, billing
+visibility and the incremental M03 spending
+allowance require final confirmation.
+
+**NO DEPLOYMENT AUTHORIZED.**
