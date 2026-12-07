@@ -147,3 +147,30 @@ These screenshots establish selected identity, policy-attachment and simulation 
 They do not establish successful infrastructure deployment or complete effective IAM authorization.
 
 **NO DEPLOYMENT AUTHORIZED.**
+
+### Figure M03-27 - Live caller policy correction
+
+The AWS Console confirms that the existing
+UptimeLedgerM03DeployerCaller inline policy was updated.
+The role displays one permissions policy.
+
+![Figure M03-27](evidence/screenshots/iam/caller-policy-update-verified.png)
+
+### Figure M03-28 - Live authorization retest
+
+All eight live API checks returned their expected
+results following the scoped caller-policy correction.
+
+![Figure M03-28](evidence/screenshots/iam/live-authorization-retest-verified.png)
+
+Account-specific identifiers and local terminal
+identity information have been permanently redacted.
+The bottom of Figure M03-28 is partially obscured
+by redaction; the complete outcome is recorded in
+the accompanying verification record.
+
+These screenshots do not establish successful
+infrastructure deployment or complete lifecycle
+authorization.
+
+**NO DEPLOYMENT AUTHORIZED.**

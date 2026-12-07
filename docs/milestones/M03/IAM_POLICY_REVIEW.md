@@ -1,8 +1,8 @@
 # M03 — IAM Policy Review
 
-> Status: DRAFT — not approved
+> Status: Partially verified — deployment not approved
 >
-> No IAM resources have been created.
+> Dedicated IAM identities and roles have been configured. Selected live authorization checks have passed.
 
 ## 1. Draft Artifacts
 
@@ -103,7 +103,7 @@ Review exact CloudFormation, EventBridge, SQS and DynamoDB
 permissions for creation, tagging, inspection, rollback
 and deletion. Check DynamoDB recovery-setting operations.
 
-No live IAM test or policy authorization has occurred.
+At this historical review checkpoint, live IAM testing had not occurred. See Section 12 for current results.
 
 ## 8. Review Decision
 
@@ -166,9 +166,9 @@ behavior require further independent review.
 **NO DEPLOYMENT AUTHORIZED.**
 
 
-## 10. Stack Deletion Role Binding and Trust Review
+## 10A. Stack Deletion Role Binding and Trust Review
 
-### 10.1 DeleteStack restriction
+### 10A.1 DeleteStack restriction
 
 The cloudformation:DeleteStack permission is separated
 from general stack inspection and change-set operations.
@@ -182,7 +182,7 @@ It is restricted to:
 The cloudformation:RoleArn condition must be satisfied
 when performing the stack deletion request.
 
-### 10.2 Execution-role reuse
+### 10A.2 Execution-role reuse
 
 CloudFormation can continue using a service role
 associated with a stack for subsequent operations.
@@ -194,7 +194,7 @@ iam:PassRole.
 Therefore, the execution role must remain least-privileged
 and access to the M03 stack must remain restricted.
 
-### 10.3 Trust-policy decision
+### 10A.3 Trust-policy decision
 
 The standard CloudFormation service principal remains:
 
@@ -281,5 +281,77 @@ permissions are granted.
 - IAM conditions are not a substitute for reviewed
   CloudFormation templates and change sets
 - Current permissions are not authorized for AWS use
+
+**NO DEPLOYMENT AUTHORIZED.**
+
+## 12. Live Caller Policy Verification
+
+Verification date: 2026-12-07.
+
+Sections 1–11 retain historical design decisions
+and draft-stage findings. This section records the
+subsequent live caller-policy verification.
+
+### 12.1 Identity
+
+Live checks used the dedicated assumed role:
+
+uptimeledger-m03-deployer
+
+The reusable CLI profile uses the dedicated operator
+as its source profile and requests a 900-second
+role session.
+
+The existing broad IAM user is not the M03
+deployment identity.
+
+### 12.2 Policy correction
+
+The caller policy was extended from seven to
+ten statements.
+
+The following statement identifiers were added:
+
+- InspectOnlyM03EventBus
+- InspectOnlyM03Queues
+- InspectOnlyM03Table
+
+The original seven statements were preserved.
+
+The saved live policy matched the prepared
+account-specific revised policy.
+
+Account-specific JSON files remain outside
+the Git repository.
+
+### 12.3 Verified outcomes
+
+- Full regression: 96 passed
+- Live API retest: 8 passed
+- Additional negative authorization: 6 passed
+- Live policy comparison: 10 statements matched
+- Mumbai template validation: successful
+- Virginia template validation: denied
+- Unrelated default event bus inspection: denied
+- Broad IAM and service enumeration: denied
+
+### 12.4 Remaining limitations
+
+The targeted resource-inspection defect is resolved.
+
+This verification does not certify all effective
+permissions or establish complete least privilege.
+
+The following remain outstanding:
+
+- Existing-queue attribute inspection
+- Actual DynamoDB PITR configuration
+- CloudFormation create/update/delete lifecycle
+- Emergency recovery authorization
+- Final pricing and billing safeguards
+- Explicit infrastructure deployment authorization
+
+See [live verification evidence](evidence/iam-live-caller-verification.txt)
+and [defect M03-IAM-002](DEFECT_LOG.md).
 
 **NO DEPLOYMENT AUTHORIZED.**

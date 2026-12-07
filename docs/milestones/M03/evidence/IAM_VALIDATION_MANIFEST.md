@@ -1,6 +1,6 @@
 # M03 IAM Validation Evidence Manifest
 
-> Status: Local validation only
+> Status: Local validation and selected live IAM checks completed
 >
 > AWS deployment remains unauthorized.
 
@@ -28,7 +28,7 @@
 
 ## Remaining Authorization Limitations
 
-- Effective AWS permissions have not been tested
+- Complete effective permissions and deployment lifecycle authorization remain unverified
 - Existing broader IAM permissions require review
 - CloudFormation create/update/delete lifecycle is untested
 - Resource replacements require separate IAM review
@@ -36,5 +36,33 @@
 
 These records do not authorize IAM policy attachment,
 stack creation, stack updates or resource deletion.
+
+**NO DEPLOYMENT AUTHORIZED.**
+
+## Live Caller Verification
+
+Date: 2026-12-07.
+
+| Evidence | Outcome |
+|---|---|
+| iam-live-caller-verification.txt | Eight live API checks and six negative checks passed |
+| screenshots/iam/caller-policy-update-verified.png | Existing inline policy update confirmed |
+| screenshots/iam/live-authorization-retest-verified.png | Successful eight-check retest |
+
+Additional verified findings:
+
+- Live revised policy contains ten statements.
+- Original seven statements remain unchanged.
+- Live policy matched the prepared revision.
+- Dedicated assumed-role identity was verified.
+- Selected out-of-scope operations were denied.
+- Screenshot originals remain private.
+- Published screenshot copies are redacted.
+
+The live IAM policy correction was performed
+separately from infrastructure deployment.
+
+No CloudFormation infrastructure was created
+by these verification operations.
 
 **NO DEPLOYMENT AUTHORIZED.**

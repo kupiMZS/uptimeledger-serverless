@@ -110,6 +110,50 @@
           "cloudformation:RoleArn": "arn:aws:iam::ACCOUNT_ID:role/uptimeledger-m03-cfn-execution"
         }
       }
+    },
+    {
+      "Sid": "InspectOnlyM03EventBus",
+      "Effect": "Allow",
+      "Action": [
+        "events:DescribeEventBus"
+      ],
+      "Resource": "arn:aws:events:ap-south-1:ACCOUNT_ID:event-bus/uptimeledger-m03-dev-events",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "ap-south-1"
+        }
+      }
+    },
+    {
+      "Sid": "InspectOnlyM03Queues",
+      "Effect": "Allow",
+      "Action": [
+        "sqs:GetQueueUrl",
+        "sqs:GetQueueAttributes"
+      ],
+      "Resource": [
+        "arn:aws:sqs:ap-south-1:ACCOUNT_ID:uptimeledger-m03-dev-processing",
+        "arn:aws:sqs:ap-south-1:ACCOUNT_ID:uptimeledger-m03-dev-dlq"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "ap-south-1"
+        }
+      }
+    },
+    {
+      "Sid": "InspectOnlyM03Table",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:DescribeTable",
+        "dynamodb:DescribeContinuousBackups"
+      ],
+      "Resource": "arn:aws:dynamodb:ap-south-1:ACCOUNT_ID:table/uptimeledger-m03-dev-monitor-state",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "ap-south-1"
+        }
+      }
     }
   ]
 }

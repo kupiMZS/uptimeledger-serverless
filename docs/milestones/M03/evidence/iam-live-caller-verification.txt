@@ -1,0 +1,61 @@
+M03 LIVE CALLER POLICY VERIFICATION
+Date: 2026-12-07
+Baseline Git checkpoint: 37223e1
+
+Evidence classification:
+Sanitized transcription of observed terminal results.
+Not an automatically captured raw AWS CLI log.
+
+IDENTITY
+Dedicated deployer identity: PASS
+
+POLICY COMPARISON
+Original statements: 7
+Revised statements: 10
+Live statements: 10
+Live policy matches revised policy: PASS
+Private policy preservation: PASS
+
+PREVIOUS LIVE TEST
+Passed: 5
+Failed: 2
+Total: 7
+
+CORRECTED LIVE API RETEST
+Mumbai template validation: SUCCESS - PASS
+Virginia template validation: ACCESS_DENIED - PASS
+CloudFormation stack lookup: NOT_FOUND - PASS
+EventBridge bus lookup: NOT_FOUND - PASS
+SQS processing queue lookup: NOT_FOUND - PASS
+SQS dead-letter queue lookup: NOT_FOUND - PASS
+DynamoDB table lookup: NOT_FOUND - PASS
+DynamoDB backup inspection: NOT_FOUND - PASS
+
+Passed: 8
+Failed: 0
+Total: 8
+
+NEGATIVE AUTHORIZATION
+Unrelated default event bus: ACCESS_DENIED - PASS
+M03 event bus outside Mumbai: ACCESS_DENIED - PASS
+IAM role enumeration: ACCESS_DENIED - PASS
+DynamoDB table enumeration: ACCESS_DENIED - PASS
+SQS queue enumeration: ACCESS_DENIED - PASS
+EventBridge bus enumeration: ACCESS_DENIED - PASS
+
+Passed: 6
+Failed: 0
+Total: 6
+
+PREVIOUS LOCAL REGRESSION
+96 passed
+
+LIMITATIONS
+NOT_FOUND responses are not universal proof of
+authorization or resource absence.
+Existing-resource inspection remains untested.
+Full deployment lifecycle remains untested.
+Emergency recovery authorization remains unverified.
+
+NO AWS INFRASTRUCTURE CREATED BY THESE CHECKS
+NO DEPLOYMENT AUTHORIZED.
