@@ -8,8 +8,8 @@
 | Environment | Development |
 | Stack | uptimeledger-m03-dev |
 | Region | ap-south-1 |
-| Date | 2026-12-07 |
-| Status | DRAFT |
+| Date | 2026-12-09 |
+| Status | Security drill verified |
 | Authorization | NO-GO |
 
 ## 1. Purpose
@@ -94,7 +94,7 @@ Before executing recovery:
 6. Establish MFA-protected recovery access.
 7. Execute only the approved recovery action.
 8. Record the operation result.
-9. Remove temporary permissions.
+9. Restore locked trust, revoke recovery sessions, and verify access denial.
 10. Verify infrastructure and cost exposure.
 
 The emergency identity and access procedure must be
@@ -174,7 +174,7 @@ Never publish credentials or sensitive identifiers.
 | Recovery result | Pending |
 | Cleanup verification | Pending |
 
-No actual recovery incident is recorded by this draft.
+No actual stack recovery incident has occurred. The security drill is documented separately.
 
 ## 11. References
 
@@ -189,9 +189,65 @@ No actual recovery incident is recorded by this draft.
 
 ## 12. Final Readiness Decision
 
-- Recovery documentation: DRAFT.
-- Emergency recovery access: NOT YET VERIFIED.
-- Live recovery operation: NOT PERFORMED.
+- Recovery procedure: documented and security-drill verified.
+- Emergency recovery access: VERIFIED.
+- Live rollback or cancellation operation: NOT PERFORMED.
 - Deployment readiness: NO-GO.
+
+**NO DEPLOYMENT AUTHORIZED.**
+
+## 13. Verified Emergency Recovery Access
+
+The dedicated `uptimeledger-m03-recovery` role is provisioned
+with a locked-by-default trust policy.
+
+The role is separate from the normal deployer and is restricted
+to the M03 development stack in ap-south-1.
+
+The policy templates are maintained under `infrastructure/iam/m03/`:
+
+- `recovery.DRAFT.json`
+- `recovery-trust-locked.DRAFT.json`
+- `recovery-trust-active.DRAFT.json`
+
+These are account-independent templates. Replace account and
+timestamp placeholders only in private working copies.
+
+### Controlled activation
+
+1. Obtain explicit emergency recovery authorization.
+2. Verify the administrator and operator identities.
+3. Generate a fresh, approved UTC activation window.
+4. Preserve the exact operator principal and MFA requirement.
+5. Save and verify the active trust policy.
+6. Assume the recovery role using the approved session scope.
+7. Execute only the separately authorized operation.
+
+### Mandatory cleanup
+
+1. Restore the locked trust policy.
+2. Revoke active recovery sessions.
+3. Preserve the AWSRevokeOlderSessions revocation policy.
+4. Verify that new role assumptions are denied.
+5. Where a verified session exists, confirm that its previously
+   permitted access is denied before natural expiration.
+
+Complete cleanup even if activation or the recovery operation fails.
+The activation window limits new assumptions but does not itself
+revoke previously issued sessions.
+
+### Security drill result
+
+The read-only security drill completed successfully on
+2026-12-08 UTC (2026-12-09 Bangladesh time).
+
+Temporary role assumption, exact identity verification,
+read-only stack inspection, relocking, session revocation
+and subsequent access denial were verified.
+
+Actual rollback and cancellation operations remain untested.
+No CloudFormation infrastructure mutations were performed.
+
+See the [recovery security verification report](evidence/RECOVERY_SECURITY_VERIFICATION.md) for details.
 
 **NO DEPLOYMENT AUTHORIZED.**

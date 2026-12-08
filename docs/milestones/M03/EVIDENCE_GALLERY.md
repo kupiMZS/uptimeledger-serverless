@@ -174,3 +174,32 @@ infrastructure deployment or complete lifecycle
 authorization.
 
 **NO DEPLOYMENT AUTHORIZED.**
+
+## M03 Emergency Recovery Security Evidence
+
+### Figure M03-51 - Temporary recovery trust activation
+
+The recovery trust policy permits the exact operator
+during a restricted UTC window with MFA enforcement.
+
+![Figure M03-51](evidence/screenshots/iam/recovery-active-trust-verified.png)
+
+### Figure M03-52 - Recovery session revocation
+
+The recovery role session revocation procedure completed.
+
+![Figure M03-52](evidence/screenshots/iam/recovery-session-revocation-verified.png)
+
+The operator confirmed the visual redaction of both images.
+Original screenshots remain in the private evidence archive.
+
+The accompanying live security drill verified denial
+of previously permitted session access before expiration
+and denial of new recovery role assumptions.
+
+See [recovery security verification](evidence/RECOVERY_SECURITY_VERIFICATION.md).
+
+These screenshots do not establish actual rollback
+execution or successful infrastructure deployment.
+
+**NO DEPLOYMENT AUTHORIZED.**

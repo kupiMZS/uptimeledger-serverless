@@ -118,3 +118,34 @@ roles, cost controls and teardown plan.
 - M03 SQA acceptance
 
 **NO DEPLOYMENT AUTHORIZED.**
+
+## 8. Emergency Recovery Readiness Update
+
+Review update: 2026-12-08 UTC.
+
+The dedicated emergency recovery role is provisioned
+and its restricted security controls have been verified.
+
+- Live permission policy comparison: PASS.
+- Authorization verification: 41/41 expected decisions.
+- Temporary recovery activation: PASS.
+- Read-only recovery inspection: PASS.
+- Existing session denial before expiration: PASS.
+- New session denial following relocking: PASS.
+
+The recovery role was returned to its locked state.
+
+Actual rollback, cancellation and failed-deletion
+recovery remain unexecuted.
+
+See [recovery security verification](RECOVERY_SECURITY_VERIFICATION.md).
+
+The emergency recovery access-control blocker is resolved.
+
+Final financial review, deployment gate consolidation,
+explicit authorization and infrastructure lifecycle
+verification remain outstanding.
+
+**Overall deployment decision: NO-GO.**
+
+**NO DEPLOYMENT AUTHORIZED.**

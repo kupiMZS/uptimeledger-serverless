@@ -1,6 +1,6 @@
 # M03 — Security Review and Threat Model
 
-> **Status:** Offline template checks passed; live review pending
+> **Status:** Offline checks and selected live IAM controls verified; infrastructure deployment pending
 
 ## 1. Scope
 
@@ -95,7 +95,7 @@ Evidence:
 - [Screenshot evidence gallery](EVIDENCE_GALLERY.md)
 - [Verified AWS inventory](evidence/predeployment-resource-audit-verified.json)
 
-**Live AWS security verification remains pending.**
+**Deployed-resource security verification remains pending.**
 
 ## 9. IAM Policy Inventory Access Limitation
 
@@ -120,3 +120,34 @@ including the actual CloudFormation execution
 permissions and underlying service permissions.
 
 **Deployment authorization remains blocked.**
+
+## 10. Verified IAM and Emergency Recovery Controls
+
+Verification completed on 2026-12-08 UTC
+(2026-12-09 Bangladesh time).
+
+The dedicated M03 operator, deployer, execution role and
+emergency recovery role separate administrative,
+deployment and exceptional recovery responsibilities.
+
+Verified controls include:
+
+- Restricted operator and deployer identities.
+- Scoped live resource inspection permissions.
+- Selected positive and negative authorization decisions.
+- Locked-by-default emergency recovery trust.
+- MFA-protected, time-limited recovery activation.
+- Successful restricted recovery role assumption.
+- Read-only CloudFormation stack inspection.
+- Restoration of locked recovery trust.
+- Existing session access denial before expiration.
+- New recovery session assumption denial.
+
+Earlier sections retain historical security findings.
+
+Actual infrastructure deployment, resource configuration,
+rollback execution and teardown remain unverified.
+
+See [recovery security verification](evidence/RECOVERY_SECURITY_VERIFICATION.md).
+
+**NO DEPLOYMENT AUTHORIZED.**

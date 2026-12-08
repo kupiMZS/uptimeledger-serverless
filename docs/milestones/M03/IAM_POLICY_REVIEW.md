@@ -347,11 +347,41 @@ The following remain outstanding:
 - Existing-queue attribute inspection
 - Actual DynamoDB PITR configuration
 - CloudFormation create/update/delete lifecycle
-- Emergency recovery authorization
+- Actual emergency rollback execution (access controls verified in Section 13)
 - Final pricing and billing safeguards
 - Explicit infrastructure deployment authorization
 
 See [live verification evidence](evidence/iam-live-caller-verification.txt)
 and [defect M03-IAM-002](DEFECT_LOG.md).
+
+**NO DEPLOYMENT AUTHORIZED.**
+
+## 13. Emergency Recovery Policy Verification
+
+The dedicated uptimeledger-m03-recovery role was
+provisioned separately from the normal deployer.
+
+The recovery policy restricts stack inspection and
+exceptional recovery actions to the M03 development
+stack in ap-south-1.
+
+Rollback operations require the approved execution role.
+PassRole is restricted to that role and CloudFormation.
+
+The live permission policy matched the validated
+account-specific policy copy.
+
+Authorization verification recorded 41/41 expected
+decisions, including 39 simulator decisions and two
+live STS checks.
+
+The subsequent read-only recovery security drill passed,
+including temporary activation, session identity,
+stack inspection, relocking and session revocation.
+
+Actual rollback and cancellation operations were
+not executed.
+
+See [recovery verification](evidence/RECOVERY_SECURITY_VERIFICATION.md).
 
 **NO DEPLOYMENT AUTHORIZED.**

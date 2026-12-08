@@ -162,3 +162,36 @@ These checks do not establish successful stack deployment
 or authorize creating AWS resources.
 
 **Cloud verification and M03 acceptance remain pending.**
+
+## 11. Supplementary Emergency Recovery Security Testing
+
+Verification date: 2026-12-08 UTC.
+
+| Test group | Result |
+|---|---|
+| Recovery permission simulation and earlier STS checks | 41/41 expected decisions |
+| Restricted session policy preflight | PASS |
+| Temporary recovery role assumption | PASS |
+| Exact recovery identity | PASS |
+| Read-only stack inspection | PASS - NOT_FOUND |
+| Existing session denial before expiration | PASS |
+| New session denial after relocking | PASS |
+
+The initial activation attempts exposed procedural
+confirmation and trust-policy selection problems.
+
+CloudTrail investigation and staged policy verification
+supported the successful retest.
+
+No CloudFormation mutations were performed.
+
+These supplementary checks do not increase the
+previously recorded automated regression count.
+
+TC-M3-17 through TC-M3-20 remain pending.
+
+Evidence: [Recovery security verification](evidence/RECOVERY_SECURITY_VERIFICATION.md).
+
+**Full M03 acceptance remains pending.**
+
+**NO DEPLOYMENT AUTHORIZED.**
