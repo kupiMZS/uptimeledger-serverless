@@ -326,3 +326,151 @@ visibility and the incremental M03 spending
 allowance require final confirmation.
 
 **NO DEPLOYMENT AUTHORIZED.**
+
+## 12. Final Predeployment Financial Refresh
+
+Date: 2026-12-09 (Bangladesh local time)
+
+Status: Pricing reviewed; financial planning allowance approved.
+
+Deployment remains unauthorized.
+
+### 12.1 Current Billing and Promotional Credits
+
+| Measurement | Observed value |
+|---|---:|
+| December estimated bill | USD 0.00 |
+| Total promotional credits issued | USD 180.00 |
+| Finalized credit consumption | USD 22.47 |
+| Estimated total credit consumption | USD 30.64 |
+| Estimated remaining credits | USD 149.36 |
+| Remaining AWS Free Tier credit | USD 69.36 |
+| Unused exploration credits | USD 80.00 |
+| Active promotional credits | 5 |
+| Credit expiration | 2027-09-21 |
+
+All 13 displayed December service-level charges were USD 0.00.
+
+The previous estimated remaining credit balance was USD 157.22.
+The estimated balance has therefore decreased by USD 7.86.
+
+These are account-level financial observations, not measured
+M03 infrastructure charges.
+
+The displayed monthly cost forecast was USD 4.96.
+The displayed highest regional spend was USD 7.03.
+
+The exact source and reconciliation of the regional spending
+figure remain unresolved.
+
+The December bill is provisional. Promotional credit consumption
+does not establish that underlying AWS usage was free.
+
+### 12.2 Promotional Credit Applicability
+
+The AWS Free Tier credit applicable-products list includes:
+
+- CloudWatch Events (historical EventBridge billing name)
+- Amazon Simple Queue Service
+- Amazon DynamoDB
+- AWS CloudFormation
+
+Credit availability does not guarantee that every future
+charge will be covered.
+
+### 12.3 Verified Mumbai Regional Pricing
+
+Official AWS public pricing catalogs were retrieved on
+2026-12-09 using the AWS Price List Bulk API.
+
+All three regional catalogs were published on 2026-11-25.
+
+| Billing unit | USD rate |
+|---|---:|
+| EventBridge Classic per million custom event units | 1.00 |
+| SQS Standard per million requests | 0.40 |
+| DynamoDB Standard per million read request units | 0.1425 |
+| DynamoDB Standard per million write request units | 0.71 |
+| DynamoDB Standard storage per GB-month beyond free allowance | 0.285 |
+
+CloudFormation has no additional charge for native AWS
+resource providers.
+
+The template uses AWS::Events::EventBus, corresponding to
+EventBridge Classic rather than the enhanced EventsV2 offering.
+
+Both SQS queues use SQS-managed encryption.
+
+DynamoDB uses on-demand billing and the default Standard
+table class. Point-in-time recovery is disabled.
+
+Pricing evidence:
+
+- https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSEvents/20261125150123/ap-south-1/index.json
+- https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSQueueService/20261125150123/ap-south-1/index.json
+- https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonDynamoDB/20261125150209/ap-south-1/index.json
+- https://aws.amazon.com/cloudformation/pricing/
+
+### 12.4 Illustrative Incremental Cost Model
+
+The controlled test scope in Section 10 remains unchanged.
+
+The following hypothetical usage model does not rely on
+promotional credits or free-tier allowances.
+
+| Cost component | Illustrative usage | USD cost |
+|---|---:|---:|
+| EventBridge | 1000 event units | 0.0010000 |
+| SQS | 1000 requests | 0.0004000 |
+| DynamoDB reads | 1000 read units | 0.0001425 |
+| DynamoDB writes | 1000 write units | 0.0007100 |
+| DynamoDB storage | 1 GB for 2 hours | 0.0007917 |
+| CloudFormation native provider | 1 stack | 0.0000000 |
+| Total | | 0.0030442 |
+
+Storage is estimated using a 720-hour month approximation.
+
+The modeled usage volumes are illustrative assumptions,
+not planned workloads or enforced maximum limits.
+
+Actual planned application events, messages and item
+writes remain zero.
+
+Expected incremental cost is below USD 0.01 under the
+stated assumptions.
+
+This estimate is not a guaranteed upper bound.
+Unexpected usage, additional account-level features,
+deployment failures and delayed teardown may affect costs.
+
+Actual M03 charges have not been measured.
+
+### 12.5 Explicit Financial Planning Approval
+
+On 2026-12-09, the user stated:
+
+> I approve the proposed USD 0.10 incremental M03 spending
+> allowance for financial planning only. Live deployment
+> remains unauthorized.
+
+The approved incremental allowance is USD 0.10 before credits.
+
+The maximum planned test duration remains two hours.
+
+The allowance is a financial planning constraint, not an
+automatically enforced AWS spending cap.
+
+Existing AWS Budgets configuration remains unchanged.
+A brief current budget and alert status check remains
+pending for deployment gate consolidation.
+
+### 12.6 Decision
+
+Regional pricing review is complete.
+
+The incremental financial planning allowance is approved.
+
+Actual deployment costs remain unmeasured.
+Live deployment and teardown require separate authorization.
+
+**NO DEPLOYMENT AUTHORIZED.**
