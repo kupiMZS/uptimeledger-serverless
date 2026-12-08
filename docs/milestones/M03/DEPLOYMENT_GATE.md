@@ -1,6 +1,6 @@
 # M03 — AWS Deployment Authorization Gate
 
-> **Status:** BLOCKED — not yet approved
+> **Status:** Stage 1 change-set creation and inspection approved; infrastructure deployment blocked
 
 ## 1. Purpose
 
@@ -28,8 +28,12 @@ Passing offline tests does not authorize deployment.
 
 **NO DEPLOYMENT AUTHORIZED.**
 
-Only local source changes, tests and documentation
-may proceed at this stage.
+Local source changes, tests and documentation may proceed.
+
+Only the limited change-set creation and inspection
+operations explicitly authorized in Section 8 may proceed
+in AWS. Change-set execution, infrastructure deployment,
+manual recovery mutations and teardown remain unauthorized.
 
 ## 4. Required Cloud Evidence
 
@@ -174,5 +178,96 @@ Financial planning approval does not authorize deployment.
 
 Change-set creation, change-set execution and teardown
 require their respective explicit approvals.
+
+**NO DEPLOYMENT AUTHORIZED.**
+
+
+## 8. Stage 1 Change-Set Authorization
+
+Authorization date: 2026-12-09 (Bangladesh local time).
+
+This section records the current limited operational
+authorization and supersedes earlier pending decisions
+only for change-set creation and inspection.
+
+### User Authorization
+
+> I acknowledge the documented financial and security risks
+> and authorize only the creation and inspection of the M03
+> CloudFormation change set for revision e65026b, stack
+> uptimeledger-m03-dev, in ap-south-1, using the approved
+> M03 roles and USD 0.10 planning allowance. Change-set
+> execution, infrastructure deployment and teardown remain
+> unauthorized.
+
+### Approved Request Scope
+
+| Parameter | Approved value |
+|---|---|
+| Reviewed revision | e65026b |
+| Region | ap-south-1 |
+| Stack | uptimeledger-m03-dev |
+| Change-set name | uptimeledger-m03-initial-create |
+| Change-set type | CREATE |
+| Environment | dev |
+| Deployment profile | uptimeledger-m03-deployer |
+| Execution role | uptimeledger-m03-cfn-execution |
+| Proposed resources | 4 |
+| Incremental financial planning allowance | USD 0.10 |
+| Maximum planned test duration | 2 hours |
+
+Reviewed template:
+
+infrastructure/cloudformation/m03-core.yaml
+
+Template SHA256:
+
+9c99ec8a3038681fbee00c761f48cd9d701c7e2ff40ee83ae3382f31f6745178
+
+### Final Preauthorization Verification
+
+- Full regression suite: 96 passed.
+- Ruff lint: passed.
+- Ruff formatting: 71 files already formatted.
+- Mumbai CloudFormation lint: passed.
+- Operator, deployer and baseline account IDs matched.
+- Dedicated operator and deployer identities verified.
+- Exact infrastructure template fingerprint verified.
+- Named-resource collision checks: 5/5 returned NOT_FOUND.
+- Tracked working tree clean at the reviewed revision.
+
+The default AWS CLI profile was used only for baseline
+account comparison. It corresponds to the existing
+python-user-kabbo IAM identity.
+
+### Authorization Boundaries
+
+Authorized:
+
+- Create the single scoped M03 CloudFormation change set.
+- Inspect the proposed changes and resulting stack metadata.
+- Perform required read-only verification.
+
+Not authorized:
+
+- Execute the change set.
+- Provision the proposed infrastructure resources.
+- Direct CreateStack or UpdateStack operations.
+- Delete the change set or pending stack record.
+- Perform manual recovery mutations.
+- Tear down infrastructure.
+- Modify unrelated AWS resources.
+- Expand IAM permissions.
+
+Change-set creation may create a REVIEW_IN_PROGRESS
+stack record. This does not constitute execution of the
+proposed infrastructure changes.
+
+The general live deployment authorization checklist
+item remains unchecked.
+
+**STAGE 1 CHANGE-SET CREATION AUTHORIZED.**
+
+**CHANGE-SET EXECUTION NOT AUTHORIZED.**
 
 **NO DEPLOYMENT AUTHORIZED.**
