@@ -102,3 +102,47 @@ This RTM establishes local verification only.
 It does not claim distributed exactly-once delivery,
 cloud persistence, production security certification,
 or full historical event deduplication.
+
+---
+
+## M03 — Planned Requirements Traceability
+
+**Status:** Offline implementation verified; cloud tests pending.
+
+| Requirement | Planned tests |
+|---|---|
+| FR-M3-01 Infrastructure as Code | TC-M3-01, 02 |
+| FR-M3-02 Event bus | TC-M3-03 |
+| FR-M3-03 Processing queue | TC-M3-04 |
+| FR-M3-04 Dead-letter queue | TC-M3-05, 06 |
+| FR-M3-05 State table | TC-M3-08 |
+| FR-M3-06 Security | TC-M3-07, 12, 15 |
+| FR-M3-07 Parameters and outputs | TC-M3-09, 10, 14 |
+| FR-M3-08 Teardown | TC-M3-13, 19, 20 |
+| FR-M3-09 Resource scope | TC-M3-02, 11 |
+| NFR-M3-01 Deployment gate | TC-M3-17 |
+| NFR-M3-02 Offline testing | TC-M3-01 to 16 |
+| NFR-M3-03 Cost | TC-M3-17, 20 |
+| NFR-M3-04 Credentials | TC-M3-15 |
+| NFR-M3-05 Cleanup | TC-M3-13, 19, 20 |
+| NFR-M3-06 Regression | TC-M3-16 |
+| NFR-M3-07 Evidence | TC-M3-18 to 20 |
+
+Mappings above are planned, not verified results.
+
+See [M03 Test Plan](../milestones/M03/TEST_PLAN.md).
+
+### M03 Actual Offline Verification
+
+| Test scope | Result |
+|---|---|
+| TC-M3-01 through TC-M3-15 | PASS |
+| TC-M3-16 regression and static checks | PASS |
+| TC-M3-17 through TC-M3-20 | NOT EXECUTED |
+
+- [Implementation](../milestones/M03/IMPLEMENTATION.md)
+- [Test Report](../milestones/M03/TEST_REPORT.md)
+- [M03 pytest evidence](../milestones/M03/evidence/pytest-m03.txt)
+- [CloudFormation lint evidence](../milestones/M03/evidence/cfn-lint.txt)
+
+No live AWS verification or full M03 acceptance is claimed.

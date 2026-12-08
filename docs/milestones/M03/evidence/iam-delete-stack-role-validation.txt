@@ -1,0 +1,11 @@
+===== M03 DELETE-STACK ROLE BOUNDARY =====
+PASS: DeleteStack removed from general operations
+PASS: Dedicated DeleteStack statement created
+PASS: Exact execution-role ARN restriction
+PASS: Region and stack restrictions preserved
+PASS: Trust policy decision documented
+PASS: Deployment gate preserved
+NO AWS CHANGES PERFORMED
+
+===== 2. VALIDATE IAM JSON =====
+Extra data: line 115 column 2 (char 3418)

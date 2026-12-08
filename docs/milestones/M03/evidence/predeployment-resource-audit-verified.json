@@ -1,0 +1,15 @@
+{
+  "milestone": "M03",
+  "checked_utc": "2026-12-01T18:49:45.757570+00:00",
+  "region": "ap-south-1",
+  "account_suffix": "3126",
+  "results": {
+    "CloudFormation stack": "NOT_FOUND",
+    "EventBridge bus": "NOT_FOUND",
+    "SQS processing queue": "NOT_FOUND",
+    "SQS dead-letter queue": "NOT_FOUND",
+    "DynamoDB state table": "NOT_FOUND"
+  },
+  "resources_modified": false,
+  "deployment_authorized": false
+}

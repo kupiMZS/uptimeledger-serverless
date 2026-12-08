@@ -1,0 +1,36 @@
+===== M03 DELETE-STACK REVALIDATION =====
+===== 1. IAM POLICY ASSERTIONS =====
+PASS: Change-set creation restrictions
+PASS: Change-set operation restrictions
+PASS: Dedicated DeleteStack restriction
+PASS: Execution role ARN restriction
+PASS: iam:PassRole restriction
+PASS: ResourceTypes allowlist
+PASS: Trust policy structure
+PASS: Deployment gate remains blocked
+
+===== 2. ALL IAM JSON POLICIES =====
+PASS: infrastructure/iam/m03/caller.DRAFT.json
+PASS: infrastructure/iam/m03/execution.DRAFT.json
+PASS: infrastructure/iam/m03/trust.DRAFT.json
+
+===== 3. CLOUDFORMATION LINT =====
+PASS: Regional CloudFormation lint
+
+===== 4. M03 UNIT TESTS =====
+...............                                                          [100%]
+15 passed in 0.04s
+
+===== 5. FULL REGRESSION =====
+........................................................................ [ 75%]
+........................                                                 [100%]
+96 passed in 1.06s
+
+===== 6. RUFF LINT =====
+All checks passed!
+
+===== 7. RUFF FORMAT =====
+60 files already formatted
+
+PASS: M03 DeleteStack revalidation completed
+NO AWS CHANGES PERFORMED

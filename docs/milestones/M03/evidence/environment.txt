@@ -1,0 +1,8 @@
+2026-12-01T17:35:04+00:00
+c25fed91be5f755bfe3cd3fcb6adf8946ebf5741
+uv 0.13.0 (x86_64-unknown-linux-gnu)
+Python 3.15.2
+pytest 9.2.0
+ruff 0.17.6
+cfn-lint 1.61.0
+9c99ec8a3038681fbee00c761f48cd9d701c7e2ff40ee83ae3382f31f6745178  infrastructure/cloudformation/m03-core.yaml

@@ -1,0 +1,25 @@
+============================= test session starts ==============================
+platform linux -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- /home/kabbo/Downloads/uptimeledger-serverless/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/kabbo/Downloads/uptimeledger-serverless
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 15 items
+
+tests/unit/test_m03_cloudformation.py::test_tc_m3_01_template_parses PASSED [  6%]
+tests/unit/test_m03_cloudformation.py::test_tc_m3_02_only_approved_resources PASSED [ 13%]
+tests/unit/test_m03_cloudformation.py::test_tc_m3_03_custom_event_bus PASSED [ 20%]
+tests/unit/test_m03_cloudformation.py::test_tc_m3_04_processing_queue PASSED [ 26%]
+tests/unit/test_m03_cloudformation.py::test_tc_m3_05_dead_letter_queue PASSED [ 33%]
+tests/unit/test_m03_cloudformation.py::test_tc_m3_06_redrive_policy PASSED [ 40%]
+tests/unit/test_m03_cloudformation.py::test_tc_m3_07_queue_encryption PASSED [ 46%]
+tests/unit/test_m03_cloudformation.py::test_tc_m3_08_dynamodb_configuration PASSED [ 53%]
+tests/unit/test_m03_cloudformation.py::test_tc_m3_09_nonsensitive_outputs PASSED [ 60%]
+tests/unit/test_m03_cloudformation.py::test_tc_m3_10_environment_and_names PASSED [ 66%]
+tests/unit/test_m03_cloudformation.py::test_tc_m3_11_no_active_workloads PASSED [ 73%]
+tests/unit/test_m03_cloudformation.py::test_tc_m3_12_no_public_permissions PASSED [ 80%]
+tests/unit/test_m03_cloudformation.py::test_tc_m3_13_disposable_resources PASSED [ 86%]
+tests/unit/test_m03_cloudformation.py::test_tc_m3_14_resource_tags PASSED [ 93%]
+tests/unit/test_m03_cloudformation.py::test_tc_m3_15_no_embedded_credentials PASSED [100%]
+
+============================== 15 passed in 0.04s ==============================

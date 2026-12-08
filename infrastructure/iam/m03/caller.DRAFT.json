@@ -1,0 +1,159 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ValidateTemplateMumbai",
+      "Effect": "Allow",
+      "Action": "cloudformation:ValidateTemplate",
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "ap-south-1"
+        }
+      }
+    },
+    {
+      "Sid": "CreateOnlyReviewedM03ChangeSets",
+      "Effect": "Allow",
+      "Action": "cloudformation:CreateChangeSet",
+      "Resource": "arn:aws:cloudformation:ap-south-1:ACCOUNT_ID:stack/uptimeledger-m03-dev/*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "ap-south-1",
+          "cloudformation:RoleArn": "arn:aws:iam::ACCOUNT_ID:role/uptimeledger-m03-cfn-execution"
+        },
+        "ForAllValues:StringEquals": {
+          "cloudformation:ResourceTypes": [
+            "AWS::Events::EventBus",
+            "AWS::SQS::Queue",
+            "AWS::DynamoDB::Table"
+          ]
+        },
+        "Null": {
+          "cloudformation:ResourceTypes": "false"
+        },
+        "StringLike": {
+          "cloudformation:ChangeSetName": "uptimeledger-m03-*"
+        }
+      }
+    },
+    {
+      "Sid": "OperateOnlyM03Stack",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:DescribeStacks",
+        "cloudformation:DescribeStackEvents",
+        "cloudformation:ListStackResources",
+        "cloudformation:GetTemplate",
+        "cloudformation:DescribeChangeSet"
+      ],
+      "Resource": "arn:aws:cloudformation:ap-south-1:ACCOUNT_ID:stack/uptimeledger-m03-dev/*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "ap-south-1"
+        }
+      }
+    },
+    {
+      "Sid": "PassOnlyM03ExecutionRole",
+      "Effect": "Allow",
+      "Action": "iam:PassRole",
+      "Resource": "arn:aws:iam::ACCOUNT_ID:role/uptimeledger-m03-cfn-execution",
+      "Condition": {
+        "StringEquals": {
+          "iam:PassedToService": "cloudformation.amazonaws.com"
+        }
+      }
+    },
+    {
+      "Sid": "TagOnlyM03StackAndChangeSets",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:TagResource",
+        "cloudformation:UntagResource"
+      ],
+      "Resource": [
+        "arn:aws:cloudformation:ap-south-1:ACCOUNT_ID:stack/uptimeledger-m03-dev/*",
+        "arn:aws:cloudformation:ap-south-1:ACCOUNT_ID:changeSet/uptimeledger-m03-*/*"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "ap-south-1"
+        }
+      }
+    },
+    {
+      "Sid": "OperateOnlyNamedM03ChangeSets",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:DeleteChangeSet",
+        "cloudformation:ExecuteChangeSet"
+      ],
+      "Resource": "arn:aws:cloudformation:ap-south-1:ACCOUNT_ID:stack/uptimeledger-m03-dev/*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "ap-south-1"
+        },
+        "StringLike": {
+          "cloudformation:ChangeSetName": "uptimeledger-m03-*"
+        }
+      }
+    },
+    {
+      "Sid": "DeleteOnlyM03StackWithExecutionRole",
+      "Effect": "Allow",
+      "Action": "cloudformation:DeleteStack",
+      "Resource": "arn:aws:cloudformation:ap-south-1:ACCOUNT_ID:stack/uptimeledger-m03-dev/*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "ap-south-1",
+          "cloudformation:RoleArn": "arn:aws:iam::ACCOUNT_ID:role/uptimeledger-m03-cfn-execution"
+        }
+      }
+    },
+    {
+      "Sid": "InspectOnlyM03EventBus",
+      "Effect": "Allow",
+      "Action": [
+        "events:DescribeEventBus"
+      ],
+      "Resource": "arn:aws:events:ap-south-1:ACCOUNT_ID:event-bus/uptimeledger-m03-dev-events",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "ap-south-1"
+        }
+      }
+    },
+    {
+      "Sid": "InspectOnlyM03Queues",
+      "Effect": "Allow",
+      "Action": [
+        "sqs:GetQueueUrl",
+        "sqs:GetQueueAttributes"
+      ],
+      "Resource": [
+        "arn:aws:sqs:ap-south-1:ACCOUNT_ID:uptimeledger-m03-dev-processing",
+        "arn:aws:sqs:ap-south-1:ACCOUNT_ID:uptimeledger-m03-dev-dlq"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "ap-south-1"
+        }
+      }
+    },
+    {
+      "Sid": "InspectOnlyM03Table",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:DescribeTable",
+        "dynamodb:DescribeContinuousBackups"
+      ],
+      "Resource": "arn:aws:dynamodb:ap-south-1:ACCOUNT_ID:table/uptimeledger-m03-dev-monitor-state",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "ap-south-1"
+        }
+      }
+    }
+  ]
+}

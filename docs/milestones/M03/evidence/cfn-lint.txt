@@ -1,0 +1,2 @@
+CloudFormation lint: offline validation
+CloudFormation lint: PASS (exit code 0)

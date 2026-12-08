@@ -32,6 +32,7 @@ flowchart TD
 - [M00 — Project Initiation](milestones/M00/README.md)
 - [M01 — HTTP Monitoring](milestones/M01/README.md)
 - [M02 — Incident Intelligence](milestones/M02/README.md)
+- [M03 — AWS Core Infrastructure](milestones/M03/README.md)
 
 ## Requirements Engineering
 
@@ -108,3 +109,18 @@ Planned designs must be labeled as planned.
 - [M02 Completion Report](milestones/M02/COMPLETION_REPORT.md)
 
 M02 local implementation and verification are complete. PR #6 was merged as `7855e56`.
+
+## M03 — AWS Core Infrastructure (Offline Verified)
+
+- [Overview](milestones/M03/README.md)
+- [Design](milestones/M03/DESIGN.md)
+- [Learning Guide](milestones/M03/LEARNING_GUIDE.md)
+- [STLC Test Plan](milestones/M03/TEST_PLAN.md)
+- [Security Review](milestones/M03/SECURITY_REVIEW.md)
+- [Cost Review](milestones/M03/COST_REVIEW.md)
+- [Deployment Gate](milestones/M03/DEPLOYMENT_GATE.md)
+
+- [Implementation](milestones/M03/IMPLEMENTATION.md)
+- [Offline Test Report](milestones/M03/TEST_REPORT.md)
+
+M03 has not deployed any AWS infrastructure.

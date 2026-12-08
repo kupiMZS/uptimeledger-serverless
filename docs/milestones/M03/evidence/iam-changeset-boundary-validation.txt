@@ -1,0 +1,25 @@
+===== M03 IAM CHANGE-SET VALIDATION =====
+===== 1. POLICY ASSERTIONS =====
+PASS: Exactly two intended files modified
+PASS: Change-set naming boundary verified
+PASS: Stack operation separation verified
+PASS: ResourceTypes restriction preserved
+PASS: AWS deployment remains blocked
+===== 2. IAM JSON VALIDATION =====
+PASS: infrastructure/iam/m03/caller.DRAFT.json
+PASS: infrastructure/iam/m03/execution.DRAFT.json
+PASS: infrastructure/iam/m03/trust.DRAFT.json
+===== 3. MUMBAI CLOUDFORMATION LINT =====
+PASS: Regional CloudFormation lint
+===== 4. M03 UNIT TESTS =====
+...............                                                          [100%]
+15 passed in 0.03s
+===== 5. FULL REGRESSION =====
+........................................................................ [ 75%]
+........................                                                 [100%]
+96 passed in 1.06s
+===== 6. CODE QUALITY =====
+All checks passed!
+60 files already formatted
+PASS: M03 change-set refinement validation
+NO AWS CHANGES PERFORMED

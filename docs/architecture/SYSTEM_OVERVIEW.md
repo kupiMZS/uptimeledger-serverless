@@ -77,7 +77,7 @@ flowchart TD
 Event routing failures and processing failures will
 require separate dead-letter-queue handling.
 
-## 4. Planned Incident State Machine
+## 4. Implemented M02 Incident State Machine
 
 ~~~mermaid
 stateDiagram-v2
@@ -120,3 +120,16 @@ recovery, cost controls and infrastructure cleanup.
 | M07 | Report generation |
 | M08 | Deployment automation and security |
 | M09 | Final validation and release |
+
+## 7. M03 Infrastructure Foundation — Defined Locally
+
+M03 defines one EventBridge custom bus, an SQS queue
+and DLQ, and a DynamoDB state table in CloudFormation.
+
+These resources have not been deployed.
+
+The M01 checker and M02 incident engine are already
+implemented locally. Cloud routing, durable processing
+and notification services remain future work.
+
+See [M03 Design](../milestones/M03/DESIGN.md).

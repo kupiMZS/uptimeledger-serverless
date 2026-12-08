@@ -1,0 +1,22 @@
+===== M03 MUMBAI VALIDATION =====
+Region: ap-south-1
+Template: infrastructure/cloudformation/m03-core.yaml
+
+===== 1. CLOUDFORMATION LINT =====
+PASS: Mumbai CloudFormation lint
+
+===== 2. AWS VALIDATE-TEMPLATE =====
+{
+    "Description": "UptimeLedger M03 disposable core infrastructure. No schedules, Lambda functions, or live event routing.\n",
+    "Parameters": [
+        "Environment"
+    ]
+}
+PASS: AWS CloudFormation template validation
+
+===== 3. M03 UNIT TESTS =====
+...............                                                          [100%]
+15 passed in 0.03s
+
+PASS: M03 automated tests
+NO AWS RESOURCES DEPLOYED
