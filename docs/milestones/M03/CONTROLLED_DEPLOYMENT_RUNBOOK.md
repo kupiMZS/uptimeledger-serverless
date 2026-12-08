@@ -198,7 +198,10 @@ complete the M03 milestone.
 - Draft IAM review: completed locally
 - CLI request structure: verified locally
 - Dedicated identity: provisioned; console role switching verified
-- Effective authorization: not verified
+- Selected live caller authorization: verified
+- Emergency recovery access controls: verified
+- Complete effective permissions: not certified
+- Actual deployment and recovery lifecycle: unverified
 - Deployment: not started
 - Teardown: not started
 - Milestone acceptance: pending

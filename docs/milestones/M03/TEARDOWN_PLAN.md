@@ -56,11 +56,14 @@ AWS CLI operations would be:
 ~~~bash
 aws cloudformation delete-stack \
   --stack-name uptimeledger-m03-dev \
-  --region ap-south-1
+  --role-arn "${EXECUTION_ROLE_ARN:?Approved role ARN required}" \
+  --region ap-south-1 \
+  --profile uptimeledger-m03-deployer
 
 aws cloudformation wait stack-delete-complete \
   --stack-name uptimeledger-m03-dev \
-  --region ap-south-1
+  --region ap-south-1 \
+  --profile uptimeledger-m03-deployer
 ~~~
 
 These lines document the intended operations.
@@ -115,8 +118,12 @@ The deletion request must explicitly include:
 The variable must resolve to the approved
 uptimeledger-m03-cfn-execution role ARN.
 
-The earlier illustrative deletion command is
-incomplete without this required role parameter.
+The illustrative deletion command in Section 5
+includes the required execution-role parameter
+and dedicated deployment profile.
+
+The EXECUTION_ROLE_ARN variable must be populated
+and independently verified before authorized use.
 
 Use the controlled deployment runbook and the
 [recovery runbook](RECOVERY_RUNBOOK.DRAFT.md)

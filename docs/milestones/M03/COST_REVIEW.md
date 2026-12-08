@@ -461,8 +461,8 @@ The allowance is a financial planning constraint, not an
 automatically enforced AWS spending cap.
 
 Existing AWS Budgets configuration remains unchanged.
-A brief current budget and alert status check remains
-pending for deployment gate consolidation.
+The current budget and alert status review is
+recorded in Section 12.7.
 
 ### 12.6 Decision
 
@@ -472,5 +472,46 @@ The incremental financial planning allowance is approved.
 
 Actual deployment costs remain unmeasured.
 Live deployment and teardown require separate authorization.
+
+**NO DEPLOYMENT AUTHORIZED.**
+
+
+### 12.7 Current Budget Status
+
+Review date: 2026-12-09 (Bangladesh local time).
+
+| Budget | Limit | Recorded spend | Thresholds | Health |
+|---|---:|---:|---|---|
+| Monthly Cost Budget | USD 3.40 | USD 8.17 | Exceeded (3) | Healthy |
+| Zero-Spend Budget | USD 1.00 | USD 0.00 | OK | Healthy |
+
+Both existing budgets remain present and healthy.
+
+The monthly cost budget exceeds its configured amount
+by USD 4.77. All three thresholds are reported exceeded.
+
+The USD 8.17 recorded spend matches the difference
+between available and estimated remaining credits.
+
+This is consistent with credit-offset account spending,
+but does not independently establish the budget filters
+or exact regional charge attribution.
+
+Forecast values were not fully visible in the screenshot.
+Actual email notification delivery was not independently
+verified during this refresh.
+
+The existing account-level budget overrun must be
+considered in the final deployment authorization decision.
+
+No M03 infrastructure has been deployed.
+
+No budget configuration was changed.
+
+The USD 0.10 incremental M03 planning allowance remains
+separate from the existing account-level budgets.
+
+Neither the allowance nor AWS budget alerts constitute
+an automatically enforced spending cap.
 
 **NO DEPLOYMENT AUTHORIZED.**
