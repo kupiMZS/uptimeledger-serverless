@@ -385,3 +385,17 @@ not executed.
 See [recovery verification](evidence/RECOVERY_SECURITY_VERIFICATION.md).
 
 **NO DEPLOYMENT AUTHORIZED.**
+
+## Final Live Caller Policy Correction
+
+The authorized DescribeChangeSet correction is
+documented in the [defect log](DEFECT_LOG.md).
+
+The final caller policy retains ten statements.
+Only the DescribeChangeSet action was relocated.
+
+Read-only change-set inspection, normal execution
+and authorized stack deletion succeeded.
+
+Complete effective permissions and actual failed-stack
+recovery behavior remain uncertified.

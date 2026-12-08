@@ -44,7 +44,8 @@
         "cloudformation:DescribeStacks",
         "cloudformation:DescribeStackEvents",
         "cloudformation:ListStackResources",
-        "cloudformation:GetTemplate"
+        "cloudformation:GetTemplate",
+        "cloudformation:DescribeChangeSet"
       ],
       "Resource": "arn:aws:cloudformation:ap-south-1:ACCOUNT_ID:stack/uptimeledger-m03-dev/*",
       "Condition": {
@@ -86,7 +87,6 @@
       "Effect": "Allow",
       "Action": [
         "cloudformation:DeleteChangeSet",
-        "cloudformation:DescribeChangeSet",
         "cloudformation:ExecuteChangeSet"
       ],
       "Resource": "arn:aws:cloudformation:ap-south-1:ACCOUNT_ID:stack/uptimeledger-m03-dev/*",

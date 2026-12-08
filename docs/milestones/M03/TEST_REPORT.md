@@ -1,6 +1,6 @@
 # M03 — STLC Offline Test Execution Report
 
-> **Status:** Offline verification passed
+> **Status:** Final offline and cloud lifecycle verification passed
 >
 > **Source commit:** `c25fed9`
 >
@@ -195,3 +195,28 @@ Evidence: [Recovery security verification](evidence/RECOVERY_SECURITY_VERIFICATI
 **Full M03 acceptance remains pending.**
 
 **NO DEPLOYMENT AUTHORIZED.**
+
+## Final Cloud Lifecycle Test Results
+
+Review date: 2026-12-09.
+
+Earlier pending test statuses describe historical
+offline and predeployment verification phases.
+
+| Test case | Result | Evidence |
+|---|---|---|
+| TC-M3-17 | PASS | Account, identity and Region confirmed |
+| TC-M3-18 | PASS | Exactly four expected resources deployed |
+| TC-M3-19 | PASS | DELETE_COMPLETE observed |
+| TC-M3-20 | PASS | Five residual checks passed; billing limitations recorded |
+
+Final regression: 96/96 passed.
+
+Live configuration checks: 19/19 passed.
+
+Residual-resource checks: 5/5 passed.
+
+See [live lifecycle evidence](evidence/LIVE_LIFECYCLE_VERIFICATION.md).
+
+Technical acceptance passed for the approved scope.
+GitHub CI and integration remain pending.

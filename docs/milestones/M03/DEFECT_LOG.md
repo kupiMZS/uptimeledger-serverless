@@ -86,3 +86,46 @@ Evidence:
 - [IAM policy review](IAM_POLICY_REVIEW.md)
 
 **NO DEPLOYMENT AUTHORIZED.**
+
+## Change-Set Inspection Authorization Defect
+
+Date: 2026-12-09.
+
+Observed behavior:
+
+CreateChangeSet succeeded, but DescribeChangeSet
+returned AccessDenied using both the change-set name
+and full change-set ARN.
+
+The pending stack remained REVIEW_IN_PROGRESS.
+All four underlying infrastructure resources were absent.
+
+Corrective action:
+
+With explicit user authorization, DescribeChangeSet
+was moved from OperateOnlyNamedM03ChangeSets into
+OperateOnlyM03Stack in the dedicated caller policy.
+
+All other permissions remained unchanged.
+
+The repository policy and live AWS policy were
+synchronized. Initial retests occurred before the
+corrected live policy was successfully saved.
+
+After saving the corrected live policy, inspection
+succeeded and returned CREATE_COMPLETE / AVAILABLE.
+
+The results support a change-set condition-related
+authorization issue. The exact AWS request-context
+behavior was not independently established.
+
+The correction preserves account, Region and M03
+stack restrictions while relaxing the change-set name
+condition for read-only inspection.
+
+Subsequent change-set execution, live verification
+and authorized teardown succeeded.
+
+Status: RESOLVED.
+
+Evidence: [live lifecycle verification](evidence/LIVE_LIFECYCLE_VERIFICATION.md).

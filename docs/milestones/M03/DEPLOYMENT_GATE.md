@@ -1,6 +1,6 @@
 # M03 — AWS Deployment Authorization Gate
 
-> **Status:** Stage 1 change-set creation and inspection approved; infrastructure deployment blocked
+> **Status:** Authorized lifecycle completed; no further AWS operations approved
 
 ## 1. Purpose
 
@@ -22,18 +22,17 @@ Passing offline tests does not authorize deployment.
 - [x] Stack name and resource tags documented
 - [x] Estimated usage and duration recorded
 - [x] Teardown and residual-check plan reviewed
-- [ ] User explicitly authorizes the live deployment
+- [x] User explicitly authorizes the live deployment
 
 ## 3. Current Decision
 
-**NO DEPLOYMENT AUTHORIZED.**
+**SCOPED STAGE 2 DEPLOYMENT AUTHORIZED.**
 
-Local source changes, tests and documentation may proceed.
+Execution of the reviewed M03 change set and read-only
+verification may proceed under Section 9.
 
-Only the limited change-set creation and inspection
-operations explicitly authorized in Section 8 may proceed
-in AWS. Change-set execution, infrastructure deployment,
-manual recovery mutations and teardown remain unauthorized.
+Additional IAM modifications, manual recovery mutations
+and teardown remain unauthorized.
 
 ## 4. Required Cloud Evidence
 
@@ -271,3 +270,78 @@ item remains unchecked.
 **CHANGE-SET EXECUTION NOT AUTHORIZED.**
 
 **NO DEPLOYMENT AUTHORIZED.**
+
+
+## 9. Stage 2 Execution Authorization
+
+Authorization date: 2026-12-09 (Bangladesh local time).
+
+This section supersedes the earlier execution prohibition
+only for the explicitly approved M03 change set.
+Earlier decisions are retained as historical records.
+
+> I authorize execution of the reviewed
+> uptimeledger-m03-initial-create CloudFormation change set
+> for stack uptimeledger-m03-dev in ap-south-1, provisioning
+> exactly the four approved resources and performing
+> read-only verification within the USD 0.10 planning
+> allowance and two-hour planned test duration.
+> I acknowledge the previously documented risks.
+> Teardown and additional IAM modifications remain
+> unauthorized.
+
+Change-set inspection passed after the authorized
+read-only DescribeChangeSet permission correction.
+
+CloudFormation proposed exactly four Add operations,
+with no Modify or Remove operations.
+
+**STAGE 2 EXECUTION AUTHORIZED.**
+
+**TEARDOWN NOT AUTHORIZED.**
+
+
+## 10. Stage 3 Teardown Authorization
+
+Authorization date: 2026-12-09 (Bangladesh local time).
+
+> I authorize teardown of the uptimeledger-m03-dev
+> CloudFormation stack and its four deployed infrastructure
+> resources in ap-south-1, using the approved M03 deployer
+> and execution roles, followed by read-only residual-resource
+> verification. IAM roles and unrelated AWS resources must
+> remain unchanged.
+
+Live infrastructure deployment and configuration inspection
+passed before teardown authorization.
+
+This authorization supersedes earlier teardown prohibitions
+only for the specified M03 stack and its four resources.
+
+Additional IAM modifications, manual recovery mutations
+and unrelated resource modifications remain unauthorized.
+
+**STAGE 3 TEARDOWN AUTHORIZED.**
+
+## 11. Final Lifecycle Closure
+
+Review date: 2026-12-09.
+
+All three separately authorized operational stages
+were completed successfully.
+
+- Predeployment checklist: 12/12.
+- Change-set creation and inspection: passed.
+- Infrastructure deployment: passed.
+- Live configuration verification: 19/19.
+- Stack teardown: DELETE_COMPLETE.
+- Independent residual-resource verification: 5/5.
+- Final local regression: 96/96.
+
+The authorized execution and teardown lifecycle
+is closed. Previous authorization does not permit
+another deployment.
+
+See [live lifecycle evidence](evidence/LIVE_LIFECYCLE_VERIFICATION.md).
+
+**NO FURTHER AWS DEPLOYMENT OR MUTATION AUTHORIZED.**
