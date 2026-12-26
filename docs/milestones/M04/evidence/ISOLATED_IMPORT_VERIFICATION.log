@@ -1,0 +1,21 @@
+==================================================
+UPTIMELEDGER M04 ISOLATED IMPORT VERIFICATION
+==================================================
+Date (UTC): Sat Dec 12 04:56:31 PM UTC 2026
+Python: Python 3.15.3
+Artifact: /tmp/uptimeledger-m04-evidence.XFmZEa/uptimeledger-m04-processor.zip
+
+PASS: boto3
+     /tmp/uptimeledger-m04-evidence.XFmZEa/uptimeledger-m04-processor.zip/boto3/__init__.py
+PASS: httpx
+     /tmp/uptimeledger-m04-evidence.XFmZEa/uptimeledger-m04-processor.zip/httpx/__init__.py
+PASS: urllib3
+     /tmp/uptimeledger-m04-evidence.XFmZEa/uptimeledger-m04-processor.zip/urllib3/__init__.py
+PASS: uptimeledger.processor
+     /tmp/uptimeledger-m04-evidence.XFmZEa/uptimeledger-m04-processor.zip/uptimeledger/processor.py
+PASS: uptimeledger.dynamodb_store
+     /tmp/uptimeledger-m04-evidence.XFmZEa/uptimeledger-m04-processor.zip/uptimeledger/dynamodb_store.py
+PASS: uptimeledger.lambda_handler
+     /tmp/uptimeledger-m04-evidence.XFmZEa/uptimeledger-m04-processor.zip/uptimeledger/lambda_handler.py
+
+ALL ISOLATED IMPORTS PASSED

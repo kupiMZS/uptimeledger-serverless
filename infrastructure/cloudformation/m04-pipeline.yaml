@@ -1,0 +1,381 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: UptimeLedger M04 disposable asynchronous observation processing pipeline.
+  No recurring schedules or notifications.
+Parameters:
+  Environment:
+    Type: String
+    Default: dev
+    AllowedValues:
+    - dev
+    - test
+    Description: Non-production environment label.
+  LambdaCodeBucket:
+    Type: String
+    MinLength: 3
+    Description: Approved same-region deployment artifact bucket.
+  LambdaCodeKey:
+    Type: String
+    MinLength: 1
+    Description: Content-addressed Lambda ZIP object key.
+Resources:
+  MonitoringEventBus:
+    Type: AWS::Events::EventBus
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      Name:
+        Fn::Sub: ${AWS::StackName}-events
+      Tags:
+      - Key: Project
+        Value: UptimeLedger
+      - Key: Milestone
+        Value: M04
+      - Key: Environment
+        Value:
+          Ref: Environment
+  ProcessingDeadLetterQueue:
+    Type: AWS::SQS::Queue
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      QueueName:
+        Fn::Sub: ${AWS::StackName}-dlq
+      SqsManagedSseEnabled: true
+      MessageRetentionPeriod: 1209600
+      VisibilityTimeout: 60
+      Tags:
+      - Key: Project
+        Value: UptimeLedger
+      - Key: Milestone
+        Value: M04
+      - Key: Environment
+        Value:
+          Ref: Environment
+  ProcessingQueue:
+    Type: AWS::SQS::Queue
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      QueueName:
+        Fn::Sub: ${AWS::StackName}-processing
+      SqsManagedSseEnabled: true
+      VisibilityTimeout: 180
+      MessageRetentionPeriod: 345600
+      RedrivePolicy:
+        deadLetterTargetArn:
+          Fn::GetAtt:
+          - ProcessingDeadLetterQueue
+          - Arn
+        maxReceiveCount: 5
+      Tags:
+      - Key: Project
+        Value: UptimeLedger
+      - Key: Milestone
+        Value: M04
+      - Key: Environment
+        Value:
+          Ref: Environment
+  MonitorStateTable:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      TableName:
+        Fn::Sub: ${AWS::StackName}-monitor-state
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+      - AttributeName: monitor_id
+        AttributeType: S
+      KeySchema:
+      - AttributeName: monitor_id
+        KeyType: HASH
+      DeletionProtectionEnabled: false
+      PointInTimeRecoverySpecification:
+        PointInTimeRecoveryEnabled: false
+      Tags:
+      - Key: Project
+        Value: UptimeLedger
+      - Key: Milestone
+        Value: M04
+      - Key: Environment
+        Value:
+          Ref: Environment
+  RoutingDeadLetterQueue:
+    Type: AWS::SQS::Queue
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      QueueName:
+        Fn::Sub: ${AWS::StackName}-routing-dlq
+      SqsManagedSseEnabled: true
+      MessageRetentionPeriod: 1209600
+      VisibilityTimeout: 60
+      Tags:
+      - Key: Project
+        Value: UptimeLedger
+      - Key: Milestone
+        Value: M04
+      - Key: Environment
+        Value:
+          Ref: Environment
+  ObservationRoutingRule:
+    Type: AWS::Events::Rule
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      Name:
+        Fn::Sub: ${AWS::StackName}-observation-routing
+      EventBusName:
+        Ref: MonitoringEventBus
+      State: ENABLED
+      EventPattern:
+        source:
+        - uptimeledger.monitoring
+        detail-type:
+        - HealthObservation
+      Targets:
+      - Id: ObservationProcessingQueue
+        Arn:
+          Fn::GetAtt:
+          - ProcessingQueue
+          - Arn
+        DeadLetterConfig:
+          Arn:
+            Fn::GetAtt:
+            - RoutingDeadLetterQueue
+            - Arn
+        RetryPolicy:
+          MaximumEventAgeInSeconds: 300
+          MaximumRetryAttempts: 2
+  EventBridgeQueuePolicy:
+    Type: AWS::SQS::QueuePolicy
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      Queues:
+      - Ref: ProcessingQueue
+      - Ref: RoutingDeadLetterQueue
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+        - Sid: AllowEventBridgeToProcessingQueue
+          Effect: Allow
+          Principal:
+            Service: events.amazonaws.com
+          Action: sqs:SendMessage
+          Resource:
+            Fn::GetAtt:
+            - ProcessingQueue
+            - Arn
+          Condition:
+            ArnEquals:
+              aws:SourceArn:
+                Fn::GetAtt:
+                - ObservationRoutingRule
+                - Arn
+        - Sid: AllowEventBridgeToRoutingDeadLetterQueue
+          Effect: Allow
+          Principal:
+            Service: events.amazonaws.com
+          Action: sqs:SendMessage
+          Resource:
+            Fn::GetAtt:
+            - RoutingDeadLetterQueue
+            - Arn
+          Condition:
+            ArnEquals:
+              aws:SourceArn:
+                Fn::GetAtt:
+                - ObservationRoutingRule
+                - Arn
+  ProcessorLogGroup:
+    Type: AWS::Logs::LogGroup
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      LogGroupName:
+        Fn::Sub: /aws/lambda/${AWS::StackName}-processor
+      RetentionInDays: 7
+      Tags:
+      - Key: Project
+        Value: UptimeLedger
+      - Key: Milestone
+        Value: M04
+      - Key: Environment
+        Value:
+          Ref: Environment
+  ProcessorRole:
+    Type: AWS::IAM::Role
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      RoleName:
+        Fn::Sub: ${AWS::StackName}-processor-role
+      PermissionsBoundary:
+        Fn::Sub: arn:${AWS::Partition}:iam::${AWS::AccountId}:policy/${AWS::StackName}-processor-boundary
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+        - Effect: Allow
+          Principal:
+            Service: lambda.amazonaws.com
+          Action: sts:AssumeRole
+      Policies:
+      - PolicyName: UptimeLedgerProcessor
+        PolicyDocument:
+          Version: '2012-10-17'
+          Statement:
+          - Sid: ConsumeProcessingQueue
+            Effect: Allow
+            Action:
+            - sqs:ReceiveMessage
+            - sqs:DeleteMessage
+            - sqs:GetQueueAttributes
+            Resource:
+              Fn::GetAtt:
+              - ProcessingQueue
+              - Arn
+          - Sid: PersistMonitorState
+            Effect: Allow
+            Action:
+            - dynamodb:GetItem
+            - dynamodb:PutItem
+            Resource:
+              Fn::GetAtt:
+              - MonitorStateTable
+              - Arn
+          - Sid: WriteProcessorLogs
+            Effect: Allow
+            Action:
+            - logs:CreateLogStream
+            - logs:PutLogEvents
+            Resource:
+              Fn::Sub: arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/${AWS::StackName}-processor:log-stream:*
+      Tags:
+      - Key: Project
+        Value: UptimeLedger
+      - Key: Milestone
+        Value: M04
+      - Key: Environment
+        Value:
+          Ref: Environment
+  ProcessorFunction:
+    Type: AWS::Lambda::Function
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    DependsOn: ProcessorLogGroup
+    Properties:
+      FunctionName:
+        Fn::Sub: ${AWS::StackName}-processor
+      Runtime: python3.15
+      Architectures:
+      - x86_64
+      Handler: uptimeledger.lambda_handler.lambda_handler
+      Role:
+        Fn::GetAtt:
+        - ProcessorRole
+        - Arn
+      Code:
+        S3Bucket:
+          Ref: LambdaCodeBucket
+        S3Key:
+          Ref: LambdaCodeKey
+      MemorySize: 256
+      Timeout: 30
+      ReservedConcurrentExecutions: 2
+      Environment:
+        Variables:
+          STATE_TABLE_NAME:
+            Ref: MonitorStateTable
+      Tags:
+      - Key: Project
+        Value: UptimeLedger
+      - Key: Milestone
+        Value: M04
+      - Key: Environment
+        Value:
+          Ref: Environment
+  ProcessorEventSourceMapping:
+    Type: AWS::Lambda::EventSourceMapping
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    DependsOn: EventBridgeQueuePolicy
+    Properties:
+      EventSourceArn:
+        Fn::GetAtt:
+        - ProcessingQueue
+        - Arn
+      FunctionName:
+        Ref: ProcessorFunction
+      Enabled: true
+      BatchSize: 5
+      MaximumBatchingWindowInSeconds: 0
+      FunctionResponseTypes:
+      - ReportBatchItemFailures
+      ScalingConfig:
+        MaximumConcurrency: 2
+Outputs:
+  EventBusName:
+    Description: Name of the custom event bus.
+    Value:
+      Ref: MonitoringEventBus
+  EventBusArn:
+    Description: ARN of the custom event bus.
+    Value:
+      Fn::GetAtt:
+      - MonitoringEventBus
+      - Arn
+  ProcessingQueueUrl:
+    Description: URL of the processing queue.
+    Value:
+      Ref: ProcessingQueue
+  ProcessingQueueArn:
+    Description: ARN of the processing queue.
+    Value:
+      Fn::GetAtt:
+      - ProcessingQueue
+      - Arn
+  DeadLetterQueueUrl:
+    Description: URL of the dead-letter queue.
+    Value:
+      Ref: ProcessingDeadLetterQueue
+  DeadLetterQueueArn:
+    Description: ARN of the dead-letter queue.
+    Value:
+      Fn::GetAtt:
+      - ProcessingDeadLetterQueue
+      - Arn
+  StateTableName:
+    Description: Name of the monitor state table.
+    Value:
+      Ref: MonitorStateTable
+  StateTableArn:
+    Description: ARN of the monitor state table.
+    Value:
+      Fn::GetAtt:
+      - MonitorStateTable
+      - Arn
+  RoutingDeadLetterQueueUrl:
+    Value:
+      Ref: RoutingDeadLetterQueue
+  RoutingDeadLetterQueueArn:
+    Value:
+      Fn::GetAtt:
+      - RoutingDeadLetterQueue
+      - Arn
+  ObservationRuleArn:
+    Value:
+      Fn::GetAtt:
+      - ObservationRoutingRule
+      - Arn
+  ProcessorFunctionName:
+    Value:
+      Ref: ProcessorFunction
+  ProcessorRoleArn:
+    Value:
+      Fn::GetAtt:
+      - ProcessorRole
+      - Arn
+  ProcessorLogGroupName:
+    Value:
+      Ref: ProcessorLogGroup

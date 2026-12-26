@@ -1,0 +1,247 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ManageOnlyM04EventBus",
+      "Effect": "Allow",
+      "Action": [
+        "events:CreateEventBus",
+        "events:DescribeEventBus",
+        "events:DeleteEventBus",
+        "events:TagResource",
+        "events:UntagResource",
+        "events:ListTagsForResource"
+      ],
+      "Resource": "arn:aws:events:ap-south-1:ACCOUNT_ID:event-bus/uptimeledger-m04-dev-events",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "ap-south-1"
+        }
+      }
+    },
+    {
+      "Sid": "ManageOnlyM04RoutingRule",
+      "Effect": "Allow",
+      "Action": [
+        "events:PutRule",
+        "events:DescribeRule",
+        "events:DeleteRule",
+        "events:RemoveTargets",
+        "events:ListTargetsByRule",
+        "events:TagResource",
+        "events:UntagResource",
+        "events:ListTagsForResource"
+      ],
+      "Resource": "arn:aws:events:ap-south-1:ACCOUNT_ID:rule/uptimeledger-m04-dev-events/uptimeledger-m04-dev-observation-routing",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "ap-south-1"
+        }
+      }
+    },
+    {
+      "Sid": "SetOnlyM04ProcessingTarget",
+      "Effect": "Allow",
+      "Action": [
+        "events:PutTargets"
+      ],
+      "Resource": "arn:aws:events:ap-south-1:ACCOUNT_ID:rule/uptimeledger-m04-dev-events/uptimeledger-m04-dev-observation-routing",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "ap-south-1"
+        },
+        "ForAllValues:ArnEquals": {
+          "events:TargetArn": "arn:aws:sqs:ap-south-1:ACCOUNT_ID:uptimeledger-m04-dev-processing"
+        },
+        "Null": {
+          "events:TargetArn": "false"
+        }
+      }
+    },
+    {
+      "Sid": "ManageOnlyM04Queues",
+      "Effect": "Allow",
+      "Action": [
+        "sqs:CreateQueue",
+        "sqs:DeleteQueue",
+        "sqs:GetQueueUrl",
+        "sqs:GetQueueAttributes",
+        "sqs:SetQueueAttributes",
+        "sqs:TagQueue",
+        "sqs:UntagQueue",
+        "sqs:ListQueueTags"
+      ],
+      "Resource": [
+        "arn:aws:sqs:ap-south-1:ACCOUNT_ID:uptimeledger-m04-dev-processing",
+        "arn:aws:sqs:ap-south-1:ACCOUNT_ID:uptimeledger-m04-dev-dlq",
+        "arn:aws:sqs:ap-south-1:ACCOUNT_ID:uptimeledger-m04-dev-routing-dlq"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "ap-south-1"
+        }
+      }
+    },
+    {
+      "Sid": "ManageOnlyM04Table",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:CreateTable",
+        "dynamodb:DeleteTable",
+        "dynamodb:DescribeTable",
+        "dynamodb:DescribeContinuousBackups",
+        "dynamodb:UpdateTable",
+        "dynamodb:TagResource",
+        "dynamodb:UntagResource",
+        "dynamodb:ListTagsOfResource"
+      ],
+      "Resource": "arn:aws:dynamodb:ap-south-1:ACCOUNT_ID:table/uptimeledger-m04-dev-monitor-state",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "ap-south-1"
+        }
+      }
+    },
+    {
+      "Sid": "ManageOnlyM04ProcessorFunction",
+      "Effect": "Allow",
+      "Action": [
+        "lambda:CreateFunction",
+        "lambda:DeleteFunction",
+        "lambda:GetFunction",
+        "lambda:GetFunctionConfiguration",
+        "lambda:GetFunctionConcurrency",
+        "lambda:PutFunctionConcurrency",
+        "lambda:DeleteFunctionConcurrency",
+        "lambda:TagResource",
+        "lambda:UntagResource",
+        "lambda:ListTags"
+      ],
+      "Resource": "arn:aws:lambda:ap-south-1:ACCOUNT_ID:function:uptimeledger-m04-dev-processor",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "ap-south-1"
+        }
+      }
+    },
+    {
+      "Sid": "CreateMappingForM04Processor",
+      "Effect": "Allow",
+      "Action": [
+        "lambda:CreateEventSourceMapping"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "ap-south-1"
+        },
+        "ArnEquals": {
+          "lambda:FunctionArn": "arn:aws:lambda:ap-south-1:ACCOUNT_ID:function:uptimeledger-m04-dev-processor"
+        }
+      }
+    },
+    {
+      "Sid": "ManageMappingsForM04Processor",
+      "Effect": "Allow",
+      "Action": [
+        "lambda:GetEventSourceMapping",
+        "lambda:DeleteEventSourceMapping"
+      ],
+      "Resource": "arn:aws:lambda:ap-south-1:ACCOUNT_ID:event-source-mapping:*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "ap-south-1"
+        },
+        "ArnEquals": {
+          "lambda:FunctionArn": "arn:aws:lambda:ap-south-1:ACCOUNT_ID:function:uptimeledger-m04-dev-processor"
+        }
+      }
+    },
+    {
+      "Sid": "ManageOnlyM04LogGroup",
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogGroup",
+        "logs:DeleteLogGroup",
+        "logs:PutRetentionPolicy",
+        "logs:DeleteRetentionPolicy",
+        "logs:TagResource",
+        "logs:UntagResource",
+        "logs:ListTagsForResource"
+      ],
+      "Resource": [
+        "arn:aws:logs:ap-south-1:ACCOUNT_ID:log-group:/aws/lambda/uptimeledger-m04-dev-processor",
+        "arn:aws:logs:ap-south-1:ACCOUNT_ID:log-group:/aws/lambda/uptimeledger-m04-dev-processor:*"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "ap-south-1"
+        }
+      }
+    },
+    {
+      "Sid": "InspectRegionalLogGroups",
+      "Effect": "Allow",
+      "Action": [
+        "logs:DescribeLogGroups"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "ap-south-1"
+        }
+      }
+    },
+    {
+      "Sid": "CreateOnlyBoundedM04ProcessorRole",
+      "Effect": "Allow",
+      "Action": [
+        "iam:CreateRole",
+        "iam:PutRolePolicy"
+      ],
+      "Resource": "arn:aws:iam::ACCOUNT_ID:role/uptimeledger-m04-dev-processor-role",
+      "Condition": {
+        "ArnEquals": {
+          "iam:PermissionsBoundary": "arn:aws:iam::ACCOUNT_ID:policy/uptimeledger-m04-dev-processor-boundary"
+        }
+      }
+    },
+    {
+      "Sid": "InspectAndRemoveOnlyM04ProcessorRole",
+      "Effect": "Allow",
+      "Action": [
+        "iam:GetRole",
+        "iam:DeleteRole",
+        "iam:GetRolePolicy",
+        "iam:DeleteRolePolicy",
+        "iam:ListRolePolicies",
+        "iam:ListAttachedRolePolicies",
+        "iam:TagRole",
+        "iam:UntagRole",
+        "iam:ListRoleTags"
+      ],
+      "Resource": "arn:aws:iam::ACCOUNT_ID:role/uptimeledger-m04-dev-processor-role"
+    },
+    {
+      "Sid": "PassOnlyM04ProcessorRoleToLambda",
+      "Effect": "Allow",
+      "Action": [
+        "iam:PassRole"
+      ],
+      "Resource": "arn:aws:iam::ACCOUNT_ID:role/uptimeledger-m04-dev-processor-role",
+      "Condition": {
+        "StringEquals": {
+          "iam:PassedToService": "lambda.amazonaws.com"
+        }
+      }
+    },
+    {
+      "Sid": "ReadOnlyApprovedLambdaArtifact",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject"
+      ],
+      "Resource": "arn:aws:s3:::ARTIFACT_BUCKET/m04/ad9f3798c420058727c4b77e5f60fc7aef5a245a8242e54af84a2baf4158a2fb/uptimeledger-m04-processor.zip"
+    }
+  ]
+}

@@ -12,8 +12,8 @@ and Software Quality Assurance (SQA) process.
 | M00 | Project Initiation | Completed |
 | M01 | Python HTTP Monitoring Engine | Completed |
 | M02 | Incident Intelligence | Completed |
-| M03 | AWS Core Infrastructure | In progress — offline verified |
-| M04 | Event-Driven Processing | Planned |
+| M03 | AWS Core Infrastructure | Completed — lifecycle evidence committed |
+| M04 | Event-Driven Processing | In progress — offline verified; live verification pending |
 | M05 | Incident Notifications | Planned |
 | M06 | Reliability and Failure Recovery | Planned |
 | M07 | Reporting and S3 Storage | Planned |
@@ -22,8 +22,7 @@ and Software Quality Assurance (SQA) process.
 
 ## Documentation Standard
 
-Each milestone will include:
-
+Each milestone follows:
 1. Objectives and scope
 2. Functional and nonfunctional requirements
 3. System architecture and design

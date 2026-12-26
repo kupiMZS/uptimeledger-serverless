@@ -1,0 +1,23 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "UploadOnlyApprovedArtifactWithoutOverwrite",
+      "Effect": "Allow",
+      "Action": "s3:PutObject",
+      "Resource": "arn:aws:s3:::ARTIFACT_BUCKET/m04/ad9f3798c420058727c4b77e5f60fc7aef5a245a8242e54af84a2baf4158a2fb/uptimeledger-m04-processor.zip",
+      "Condition": {
+        "StringEquals": {
+          "s3:ResourceAccount": "ACCOUNT_ID",
+          "s3:x-amz-server-side-encryption": "AES256"
+        },
+        "Bool": {
+          "aws:SecureTransport": "true"
+        },
+        "Null": {
+          "s3:if-none-match": "false"
+        }
+      }
+    }
+  ]
+}

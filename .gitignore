@@ -18,3 +18,7 @@ htmlcov/
 
 # Temporary files
 *.log
+
+
+# Preserve M04 verification evidence
+!docs/milestones/M04/evidence/*.log

@@ -1,0 +1,34 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ExecuteOnlyNamedM04ChangeSet",
+      "Effect": "Allow",
+      "Action": "cloudformation:ExecuteChangeSet",
+      "Resource": "arn:aws:cloudformation:ap-south-1:ACCOUNT_ID:stack/uptimeledger-m04-dev/*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "ap-south-1",
+          "cloudformation:ChangeSetName": "uptimeledger-m04-initial-create"
+        }
+      }
+    },
+    {
+      "Sid": "TagOnlyM04StackAndChangeSet",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:TagResource",
+        "cloudformation:UntagResource"
+      ],
+      "Resource": [
+        "arn:aws:cloudformation:ap-south-1:ACCOUNT_ID:stack/uptimeledger-m04-dev/*",
+        "arn:aws:cloudformation:ap-south-1:ACCOUNT_ID:changeSet/uptimeledger-m04-initial-create/*"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "ap-south-1"
+        }
+      }
+    }
+  ]
+}

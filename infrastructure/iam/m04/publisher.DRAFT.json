@@ -1,0 +1,30 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "PublishOnlyM04HealthObservations",
+      "Effect": "Allow",
+      "Action": [
+        "events:PutEvents"
+      ],
+      "Resource": "arn:aws:events:ap-south-1:ACCOUNT_ID:event-bus/uptimeledger-m04-dev-events",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "ap-south-1"
+        },
+        "ForAllValues:StringEquals": {
+          "events:source": [
+            "uptimeledger.monitoring"
+          ],
+          "events:detail-type": [
+            "HealthObservation"
+          ]
+        },
+        "Null": {
+          "events:source": "false",
+          "events:detail-type": "false"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+==================================================
+M04 EVIDENCE 06 — LAMBDA PACKAGE VERIFICATION
+==================================================
+Date (UTC): Sat Dec 12 05:47:57 PM UTC 2026
+
+=== 1. BUILD LAMBDA PACKAGE ===
+Resolved 30 packages in 0.98ms
+Resolved 30 packages in 1ms
+Using CPython 3.15.3 interpreter at: .venv/bin/python
+Resolved 13 packages in 945ms
+warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.
+         If the cache and target directories are on different filesystems, hardlinking may not be supported.
+         If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.
+Installed 13 packages in 213ms
+ + anyio==4.16.0
+ + boto3==1.44.23
+ + botocore==1.44.23
+ + certifi==2026.11.20
+ + h11==0.16.0
+ + httpcore==1.0.9
+ + httpx==0.29.0
+ + idna==3.20
+ + jmespath==1.1.0
+ + python-dateutil==2.9.0.post0
+ + s3transfer==0.19.3
+ + six==1.17.0
+ + urllib3==2.8.0
+Isolated Lambda package import: PASS
+Archive files: 2475
+Compressed bytes: 18758329
+Uncompressed bytes: 26384574
+ZIP verification: PASS
+
+=== PACKAGE SHA256 ===
+ad9f3798c420058727c4b77e5f60fc7aef5a245a8242e54af84a2baf4158a2fb  /tmp/uptimeledger-m04-package.PozSRk/uptimeledger-m04-processor.zip
+
+Artifact: /tmp/uptimeledger-m04-package.PozSRk/uptimeledger-m04-processor.zip
+
+=== 2. INDEPENDENT ZIP INTEGRITY ===
+Done testing
+
+=== 3. ISOLATED IMPORT VERIFICATION ===
+PASS: boto3
+PASS: httpx
+PASS: urllib3
+PASS: uptimeledger.processor
+PASS: uptimeledger.dynamodb_store
+PASS: uptimeledger.lambda_handler
+ALL SIX IMPORTS PASSED
+
+=== 4. PACKAGE CHECKSUM ===
+ad9f3798c420058727c4b77e5f60fc7aef5a245a8242e54af84a2baf4158a2fb  /tmp/uptimeledger-m04-package.PozSRk/uptimeledger-m04-processor.zip
+
+=== 5. PACKAGE SIZE ===
+18M	/tmp/uptimeledger-m04-package.PozSRk/uptimeledger-m04-processor.zip
+
+==================================================
+FINAL RESULT: ALL PACKAGE CHECKS PASSED
+==================================================
