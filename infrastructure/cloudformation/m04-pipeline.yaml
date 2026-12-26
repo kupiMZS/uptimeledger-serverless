@@ -211,6 +211,8 @@ Resources:
     Properties:
       RoleName:
         Fn::Sub: ${AWS::StackName}-processor-role
+      PermissionsBoundary:
+        Fn::Sub: arn:${AWS::Partition}:iam::${AWS::AccountId}:policy/${AWS::StackName}-processor-boundary
       AssumeRolePolicyDocument:
         Version: '2012-10-17'
         Statement:

@@ -41,3 +41,18 @@ After an authorized deletion, verify:
 - Stack-managed log group and processor role are absent.
 
 Separately managed deployment roles, the artifact bucket, and unrelated resources must remain unchanged unless separately authorized.
+
+## 6. Separately Managed Deployment Prerequisites
+
+The dedicated artifact bucket and customer-managed
+processor permissions boundary are external to the
+M04 CloudFormation stack.
+
+Stack deletion does not remove these separately
+managed resources.
+
+Artifact cleanup, bucket deletion and boundary-policy
+deletion require their own reviewed authorization.
+
+Verify that the processor role no longer exists before
+considering removal of its permissions boundary.

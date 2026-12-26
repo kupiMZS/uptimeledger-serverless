@@ -51,3 +51,24 @@ Consequences:
 ## 6. Conclusion
 
 The template uses a narrow runtime role and rule-scoped queue policy. The current configuration is disposable and does not constitute a complete production security or recovery posture.
+
+## 7. Permissions Boundary and Deployment Separation
+
+The M04 processor role now requires a dedicated
+customer-managed permissions boundary containing
+the same seven permitted runtime actions.
+
+Thirteen local IAM policy drafts define the proposed
+trust, caller, infrastructure execution, inspection,
+publisher and artifact-access permissions.
+
+Change-set creation, execution, event publication,
+artifact upload and teardown remain separately
+authorized operations.
+
+Nine static IAM security regression tests passed.
+The full regression suite passed 159/159.
+
+Effective AWS permissions, authorization conditions,
+provider operations and live role assumptions remain
+subject to further verification.

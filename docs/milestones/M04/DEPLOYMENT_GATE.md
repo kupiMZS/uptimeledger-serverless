@@ -45,3 +45,19 @@ Change-set creation/inspection, change-set execution, application traffic testin
 **No user authorization for M04 live deployment is recorded here.**
 
 Do not infer authorization from prior M03 approvals. M03 and M04 are different stacks and scopes.
+
+## 6. Additional Security Prerequisites
+
+Before deployment:
+
+- Validate the 13 IAM policy drafts using AWS tools.
+- Verify live deployment identities and permissions.
+- Provision and verify the approved processor boundary.
+- Confirm artifact bucket ownership and security settings.
+- Verify positive and negative authorization decisions.
+- Establish an authorized exceptional recovery procedure.
+- Reconfirm financial readiness.
+
+Static IAM and regression checks have passed.
+
+**NO M04 LIVE DEPLOYMENT AUTHORIZED.**

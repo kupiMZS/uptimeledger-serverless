@@ -51,3 +51,7 @@ Redact AWS account IDs and sensitive values before publishing evidence.
 ### Figure M04-07 — GitHub CI passed
 
 ![GitHub CI passed for pull request #9](07-github-ci-pr-9-passed.png)
+
+## IAM Static Security Verification
+
+- [IAM static verification record](IAM_STATIC_VERIFICATION.md)

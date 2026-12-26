@@ -131,3 +131,21 @@ M04 can be considered offline-complete when:
 - No unapproved files are included in the commit.
 
 Live deployment acceptance is a separate gate requiring explicit authorization.
+
+## 11. Deployment Security Refinement
+
+The CloudFormation template now references a separate
+processor permissions boundary.
+
+All 13 IAM policy drafts and the artifact storage
+design have been prepared locally.
+
+The additional nine IAM security tests passed,
+bringing the full regression result to 159/159.
+
+See:
+- [IAM deployment plan](IAM_DEPLOYMENT_PLAN.DRAFT.md)
+- [Artifact storage plan](ARTIFACT_STORAGE_PLAN.DRAFT.md)
+- [IAM static verification](evidence/IAM_STATIC_VERIFICATION.md)
+
+Live authorization and deployment remain pending.

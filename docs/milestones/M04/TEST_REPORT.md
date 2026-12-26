@@ -111,3 +111,19 @@ and implementation commit 1cee370 passed successfully.
 See [CI verification evidence](evidence/CI_VERIFICATION.md).
 
 Live AWS integration verification remains pending.
+
+## 10. IAM Security Regression Verification
+
+Date: 2026-12-26.
+
+- Static IAM tests: 9/9 passed.
+- Full regression: 159/159 passed.
+- Ruff lint: passed.
+- Ruff formatting: 96 files already formatted.
+- M03 and M04 CloudFormation lint: passed.
+- Processor permissions boundary: implemented.
+
+See the [IAM static verification record](evidence/IAM_STATIC_VERIFICATION.md).
+
+The earlier 150-test results remain historical evidence.
+Live AWS verification remains pending.
