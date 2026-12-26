@@ -17,7 +17,7 @@ Record confirmed defects, their impact, resolution, and verification. Do not rec
 | M04-VER-001 | Final full regression after adding M04 CloudFormation tests | Complete pytest regression | Completed — 150 passed |
 | M04-VER-002 | Final M03 and M04 CloudFormation lint | Run cfn-lint against both templates | Completed — both passed |
 | M04-VER-003 | Final Lambda artifact verification | Build package, inspect ZIP, verify checksum and isolated imports | Completed — all checks passed |
-| M04-VER-004 | CI workflow coverage | Inspect GitHub Actions workflow for M04 test and infrastructure validation coverage | Completed — workflow definition verified; remote execution not yet evidenced |
+| M04-VER-004 | CI workflow coverage | Inspect GitHub Actions workflow for M04 test and infrastructure validation coverage | Completed — remote CI passed for commit 1cee370 in PR #9 |
 | M04-VER-005 | Live event delivery and persistence | Perform only after separate deployment and test authorization | Not authorized/performed |
 
 ## 4. Verification evidence

@@ -101,3 +101,13 @@ See:
 [evidence/OFFLINE_REVALIDATION_2026-12-26.md](evidence/OFFLINE_REVALIDATION_2026-12-26.md).
 
 Live AWS verification remains outstanding.
+
+
+## 9. GitHub CI Verification
+
+On 2026-12-26, the GitHub CI job for pull request #9
+and implementation commit 1cee370 passed successfully.
+
+See [CI verification evidence](evidence/CI_VERIFICATION.md).
+
+Live AWS integration verification remains pending.

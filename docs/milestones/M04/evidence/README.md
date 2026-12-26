@@ -41,3 +41,13 @@ Evidence must remain genuine and unaltered.
 Record the original verification output, timestamp and artifact checksum where applicable.
 
 Redact AWS account IDs and sensitive values before publishing evidence.
+
+
+## GitHub CI Verification
+
+- [CI verification record](CI_VERIFICATION.md)
+- [Offline revalidation — 2026-12-26](OFFLINE_REVALIDATION_2026-12-26.md)
+
+### Figure M04-07 — GitHub CI passed
+
+![GitHub CI passed for pull request #9](07-github-ci-pr-9-passed.png)
