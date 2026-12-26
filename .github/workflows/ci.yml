@@ -50,5 +50,5 @@ jobs:
       - name: CloudFormation validation
         run: |
           uv run --locked cfn-lint \
-            -t infrastructure/cloudformation/m03-core.yaml \
+            -t infrastructure/cloudformation/m03-core.yaml infrastructure/cloudformation/m04-pipeline.yaml \
             -r ap-south-1
